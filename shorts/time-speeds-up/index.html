@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Why time speeds up</title>
+<style>
+@font-face { font-family: 'Cormorant'; font-weight: 500; font-style: normal; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family: 'Cormorant'; font-weight: 600; font-style: normal; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2); }
+@font-face { font-family: 'Cormorant'; font-weight: 600; font-style: italic; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2); }
+@font-face { font-family: 'Cormorant'; font-weight: 500; font-style: italic; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; }
+#stage canvas { position: absolute; inset: 0; display: block; }
+.layer { position: absolute; pointer-events: none; }
+#vignette { inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%); }
+#topshade { left: 0; right: 0; top: 0; height: 420px; background: linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0)); }
+#botshade { left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.45)); }
+#flash { inset: 0; background: #000; opacity: 0; }
+
+#top { top: 64px; left: 0; right: 0; text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+#topSmall { font: 600 24px/1 Inter, sans-serif; letter-spacing: 0.32em; opacity: 0.92; }
+#topBig { font: 700 50px/1 Inter, sans-serif; margin-top: 10px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+#stat { left: 58px; top: 196px; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
+#statLabel { font: 600 22px/1 Inter, sans-serif; letter-spacing: 0.3em; opacity: 0.9; }
+#statValue { font: 600 128px/1 Cormorant, serif; margin-top: 4px; font-variant-numeric: lining-nums tabular-nums; }
+#statValue small { font-size: 0.42em; margin-left: 6px; }
+#statDesc { font: italic 500 30px/1.1 Cormorant, serif; opacity: 0.92; margin-top: 2px; }
+#statRule { width: 300px; height: 2px; background: rgba(255,255,255,0.35); margin-top: 14px; position: relative; }
+#statRule span { position: absolute; left: 0; top: 0; bottom: 0; background: #ff4b3e; }
+.red { color: #ff4b3e; }
+
+#title { left: 0; right: 0; top: 1060px; text-align: center; text-shadow: 0 3px 18px rgba(0,0,0,0.6); }
+#title .rule { width: 90px; height: 2px; background: #ff4b3e; margin: 0 auto; }
+#title .l1 { font: 500 80px/1 Cormorant, serif; margin-top: 26px; }
+#title .l2 { font: 600 156px/0.95 Cormorant, serif; color: #ff4b3e; }
+#title .l3 { font: italic 500 44px/1 Cormorant, serif; margin: 14px 0 26px; opacity: 0.95; }
+
+#caption { left: 90px; right: 90px; top: 1190px; text-align: center; font: italic 600 68px/1.12 Cormorant, serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 4px 22px rgba(0,0,0,0.65); }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="vignette"></div>
+  <div class="layer" id="topshade"></div>
+  <div class="layer" id="botshade"></div>
+  <div class="layer" id="top"><div id="topSmall"></div><div id="topBig"></div></div>
+  <div class="layer" id="stat"><div id="statLabel"></div><div id="statValue"></div><div id="statDesc"></div><div id="statRule"><span></span></div></div>
+  <div class="layer" id="title"><div class="rule"></div><div class="l1">Why does time</div><div class="l2">speed up</div><div class="l3">as you get older?</div><div class="rule"></div></div>
+  <div class="layer" id="caption"></div>
+  <div class="layer" id="flash"></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

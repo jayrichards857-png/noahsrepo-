@@ -1,0 +1,15 @@
+{
+  "name": "time-speeds-up-short",
+  "private": true,
+  "description": "Low-poly 3D YouTube Short: why time seems to speed up as you get older",
+  "scripts": {
+    "stills": "node render.js stills 1.5 12 26.5 34.5 40 45 50",
+    "frames": "node render.js frames 4 1",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i narration.mp3 -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 54.4 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart time-speeds-up.mp4"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/inter": "^5.0.0"
+  }
+}
