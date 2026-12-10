@@ -39,7 +39,7 @@ npm run video      # joins frames and narration into berlin-wall.mp4
 ## History notes
 
 - The 28 years run from 13 August 1961 to 9 November 1989: 10,315 days. 9 November 1989 was a Thursday.
-- The new travel rules were read out near the end of an East German press conference, at about 18:53. The spokesman said they applied "immediately", which was not what had been planned, and that is what sent people to the checkpoints.
+- The East German press conference that announced the new travel rules ended shortly before 7 pm. The spokesman said the rules applied "immediately", which was not what had been planned, and that is what sent people to the checkpoints.
 - Bornholmer Straße was the first crossing to open, around 23:30 (some sources say a little earlier).
-- People climbed onto the wall in front of the Brandenburg Gate in the early hours of 10 November and in the days after; the gate itself did not open as a crossing until 22 December 1989.
+- People climbed onto the wall in front of the Brandenburg Gate that night and the next day; the gate itself did not open as a crossing until 22 December 1989.
 - The wall panels are modelled on the "Grenzmauer 75" segments (3.6 m high with a round pipe on top) and the tower on the square BT-9 type. The checkpoint, the TV picture and all the people are generic, not real places or people.
