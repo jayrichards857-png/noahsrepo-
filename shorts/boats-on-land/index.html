@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Why can't boats drive on land?</title>
+<style>
+@font-face { font-family: 'Inter'; font-weight: 900; src: url(node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; display: block; transform-origin: 50% 45%; }
+.layer { position: absolute; pointer-events: none; }
+#vignette { inset: 0; background: radial-gradient(ellipse 90% 75% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%); }
+#cap { left: 60px; right: 60px; top: 1260px; text-align: center; font: 900 84px/1.08 Inter, sans-serif; color: #fff; text-transform: uppercase;
+  -webkit-text-stroke: 14px #000; paint-order: stroke fill; letter-spacing: 0.01em; }
+#cap span { display: inline-block; margin: 0 10px; }
+#cap .on { color: #ffd83a; transform: scale(1.08); }
+#cap.F span { color: #8fe6ff; } #cap.P span { color: #ffb8d4; }
+#cap.F .on, #cap.P .on { color: #fff; }
+#flash { inset: 0; background: #fff; opacity: 0; }
+#tag { left: 0; right: 0; top: 150px; text-align: center; font: 900 64px/1 Inter, sans-serif; color: #fff; -webkit-text-stroke: 12px #000; paint-order: stroke fill; opacity: 0; letter-spacing: 0.02em; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<div id="stage">
+  <div class="layer" id="vignette"></div>
+  <div class="layer" id="cap"></div>
+  <div class="layer" id="tag">LAND YACHT™</div>
+  <div class="layer" id="flash"></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body></html>
