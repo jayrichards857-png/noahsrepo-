@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Great Emu War</title>
+<style>
+@font-face { font-family: 'Special Elite'; src: url(node_modules/@fontsource/special-elite/files/special-elite-latin-400-normal.woff2); }
+@font-face { font-family: 'Black Ops One'; src: url(node_modules/@fontsource/black-ops-one/files/black-ops-one-latin-400-normal.woff2); }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage > canvas { position: absolute; inset: 0; display: block; }
+.layer { position: absolute; pointer-events: none; }
+#grade { inset: 0; background: radial-gradient(ellipse 95% 70% at 50% 46%, rgba(0,0,0,0) 58%, rgba(20,8,0,0.38) 100%); }
+.paper { background: #f3ead3; background-image: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(0,0,0,0) 30%, rgba(120,90,40,0.08)), repeating-linear-gradient(0deg, rgba(120,90,40,0.035) 0 2px, rgba(0,0,0,0) 2px 5px);
+  color: #1f1a14; box-shadow: 0 10px 26px rgba(0,0,0,0.35), 0 2px 0 rgba(0,0,0,0.15); }
+.torn { clip-path: polygon(0 4%, 4% 0, 9% 3%, 15% 0, 22% 2%, 30% 0, 37% 3%, 45% 0, 52% 2%, 60% 0, 67% 3%, 75% 0, 82% 2%, 90% 0, 96% 3%, 100% 0, 100% 96%, 95% 100%, 89% 97%, 82% 100%, 75% 98%, 68% 100%, 60% 97%, 52% 100%, 45% 98%, 37% 100%, 30% 97%, 22% 100%, 15% 98%, 8% 100%, 3% 97%, 0 100%); }
+.tw { font-family: 'Special Elite', monospace; }
+.ch { visibility: hidden; }
+.ch.on { visibility: visible; }
+.caret { display: inline-block; width: 0.55em; height: 0.9em; margin-left: 2px; background: #c0322a; vertical-align: -0.08em; }
+/* header tag */
+#hdr { left: 0; right: 0; top: 78px; display: flex; justify-content: center; }
+#hdr .paper { padding: 16px 34px 14px; transform: rotate(-1.2deg); text-align: center; min-width: 380px; }
+#h1 { font-size: 30px; letter-spacing: 0.12em; color: #4a3f33; min-height: 36px; }
+#h2 { font-size: 52px; letter-spacing: 0.04em; margin-top: 4px; min-height: 58px; }
+/* odometer card */
+#ctr { left: 46px; top: 300px; transform-origin: 50% 0; }
+#ctr .card { padding: 18px 22px 16px; border-radius: 6px; transform: rotate(1.2deg); border-left: 6px solid #c0322a; }
+#clab { font-size: 26px; letter-spacing: 0.14em; color: #4a3f33; }
+#odo { display: flex; align-items: center; margin: 10px 0 8px; }
+.wheel { width: 50px; height: 76px; overflow: hidden; background: linear-gradient(180deg, #050505, #262321 22%, #34302c 50%, #262321 78%, #050505); margin-right: 4px; border-radius: 4px; position: relative; }
+.wheel .strip { position: absolute; left: 0; right: 0; top: 0; }
+.wheel .strip div { height: 76px; line-height: 80px; text-align: center; font: 62px 'Special Elite', monospace; color: #f6eedb; }
+.wheel.dim .strip div { color: rgba(246,238,219,0.35); }
+.comma { font: 56px 'Special Elite', monospace; color: #1f1a14; margin: 0 4px 0 0; align-self: flex-end; }
+#csub { font-size: 22px; color: #5a4d3e; max-width: 360px; }
+/* title */
+#title { left: 0; right: 0; top: 236px; display: flex; flex-direction: column; align-items: center; }
+#title .paper { padding: 20px 40px 22px; transform: rotate(-1.5deg); }
+#t1 { font-size: 86px; line-height: 1; letter-spacing: 0.02em; white-space: nowrap; }
+#t0 { display: none; font-size: 34px; letter-spacing: 0.3em; color: #6a5a48; text-align: center; margin-bottom: 8px; }
+#t2 { font-size: 30px; letter-spacing: 0.14em; color: #4a3f33; text-align: center; margin-top: 10px; min-height: 36px; }
+/* stamps */
+.stamp { font-family: 'Black Ops One', sans-serif; color: #d2352b; border: 10px solid #d2352b; padding: 6px 28px 2px; letter-spacing: 0.04em; text-align: center; filter: url(#ink); opacity: 0; line-height: 1.05; }
+#tstamp { position: absolute; font-size: 62px; right: 96px; top: 122px; }
+#bigstamp { left: 0; right: 0; top: 700px; display: flex; justify-content: center; }
+#bigstamp .stamp { font-size: 104px; }
+/* captions */
+#caps { left: 70px; right: 70px; top: 1290px; display: flex; justify-content: center; }
+#capcard { padding: 22px 34px 20px; font-size: 60px; line-height: 1.22; text-align: center; max-width: 860px; }
+#capcard .w { position: relative; display: inline-block; margin: 0 0.14em; }
+#capcard .w .hl { position: absolute; left: -6px; right: -6px; top: 10%; bottom: 4%; background: #ffcd38; transform-origin: 0 50%; transform: scaleX(0); z-index: 0; border-radius: 3px; }
+#capcard .w .tx { position: relative; z-index: 1; }
+#capcard .w.k .tx { color: #9c1f17; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+<div id="stage">
+  <canvas id="prev" class="layer" width="1080" height="1920" style="inset:0;opacity:0"></canvas>
+  <div class="layer" id="grade"></div>
+  <div class="layer" id="title" style="opacity:0"><div class="paper torn tw"><div id="t0">A TRUE STORY</div><div id="t1"></div><div id="t2"></div></div><div class="stamp" id="tstamp">1932</div></div>
+  <div class="layer" id="hdr" style="opacity:0"><div class="paper torn tw"><div id="h1"></div><div id="h2"></div></div></div>
+  <div class="layer" id="ctr" style="opacity:0"><div class="card paper tw"><div id="clab"></div><div id="odo"></div><div id="csub"></div></div></div>
+  <div class="layer" id="bigstamp"><div class="stamp" id="bstamp"></div></div>
+  <div class="layer" id="caps"><div id="capcard" class="paper torn tw" style="opacity:0"></div></div>
+</div>
+<script type="module" src="./scene.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+node_modules/
+frames/
+stills/
+render.log
+mix_raw.wav
+stems.npz
