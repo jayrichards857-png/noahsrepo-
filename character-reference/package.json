@@ -1,0 +1,15 @@
+{
+  "name": "character-reference",
+  "private": true,
+  "description": "Low-poly 3D character reference renders",
+  "scripts": {
+    "hero": "node shoot.js hero 2048 2048 hero.png",
+    "head": "node shoot.js head 1200 1200 head-closeup.png",
+    "turnaround": "node shoot.js lineup 2400 1600 turnaround.png",
+    "sheet": "node sheet.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/inter": "^5.0.0"
+  }
+}
