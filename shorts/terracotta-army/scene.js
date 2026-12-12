@@ -161,6 +161,9 @@ async function init() {
     place(F3, FX(-1.1, 0, 0.7), faceYaw(FX(-1.1, 0, 0.7), FX(0, 0, 0))); crouch(F3, 0.25, 0.4); arm(F3, 0, -0.55, 0.15); arm(F3, 1, -0.55, 0.15); F3.neck.rotation.x = 0.35; blink(F3, t, 2.0);
     place(F4, FX(1.6, 0, 0.9), faceYaw(FX(1.6, 0, 0.9), FX(0, 0, -0.2))); arm(F4, 1, -0.35, 0.1); holdIn(F4, 1, HOE2, [0.2, 0, 0], [0, -0.05, 0]); blink(F4, t, 0.7);
   };
+  const legSnap = P => ({ by: P.body.position.y, bx: P.body.rotation.x, L: P.legs.map(l => [l.hip.rotation.x, l.hip.rotation.y, l.hip.rotation.z, l.knee.rotation.x, l.hip.position.y]) });
+  const blendPose = (P, A, B, k) => { A(); const a = legSnap(P); B(); const b = legSnap(P); P.body.position.y = lerp(a.by, b.by, k); P.body.rotation.x = lerp(a.bx, b.bx, k);
+    P.legs.forEach((l, i) => { const p = a.L[i], q = b.L[i]; l.hip.rotation.set(lerp(p[0], q[0], k), lerp(p[1], q[1], k), lerp(p[2], q[2], k)); l.knee.rotation.x = lerp(p[3], q[3], k); l.hip.position.y = lerp(p[4], q[4], k); }); };
   const ANCH = {}; const anchor = (k, v) => { ANCH[k] = v; };
   const narGesture = (t, t0, t1, side = 0, up = 0.85) => { const g = easeOut(range(t, t0, t0 + 0.4)) * (1 - easeInOut(range(t, t1 - 0.4, t1))); arm(NAR, side, -0.35 * g - 0.02, 0.06 + up * g); return g; };
 
@@ -194,10 +197,14 @@ async function init() {
       const head = W.wellHead; head.position.copy(FX(0.16, WB - 0.36 + 0.21 * easeInOut(range(t, 5.2, 6.2)), 0.14)); head.rotation.set(-0.45, 0.2, 0.08);
       // the hoe: raise, strike (4.72), then set it down and brush the soil away by hand
       const lift = easeInOut(range(t, 3.85, 4.5)) * (1 - easeOut(range(t, 4.55, 4.72)));
-      if (t < 5.05) { F0.neck.rotation.x = 0.4; crouch(F0, 0.35, 0.35 - 0.2 * lift); arm(F0, 0, -0.6 - 2.0 * lift, 0.12); arm(F0, 1, -0.6 - 2.0 * lift, -0.05); holdIn(F0, 0, HOE, [1.55 - 0.3 * lift, 0, 0], [0.12, -0.04, 0]); }
-      else { kneel(F0, 1); F0.body.rotation.x = 0.5; const br = Math.sin((t - 5.2) * 9) * easeInOut(range(t, 5.15, 5.4)) * (1 - range(t, 6.0, 6.25));
-        arm(F0, 0, -1.05 + br * 0.12, 0.25 + br * 0.35); arm(F0, 1, -0.55, 0.15); lookAt(F0, head.position, 0.9); const sur = easeOut(range(t, 6.1, 6.5)); brows(F0, 0.9 * sur, 0); F0.body.rotation.x = 0.5 - 0.35 * sur;
-        HOE.visible = true; HOE.position.copy(FX(-0.62, WB + 0.04, -0.1)); HOE.rotation.set(0, 0.9, 1.5); }
+      // after the strike he settles from the crouch into a kneel, swings the hoe up to rest, and brushes the soil off the face with his other hand
+      const kn = easeInOut(range(t, 4.95, 5.4)), sur = easeOut(range(t, 6.1, 6.5));
+      blendPose(F0, () => crouch(F0, 0.35, 0.35 - 0.2 * lift), () => kneel(F0, 1), kn);
+      F0.body.rotation.x = lerp((0.35 - 0.2 * lift) * 0.35, 0.5 - 0.35 * sur, kn);
+      arm(F0, 0, lerp(-0.6 - 2.0 * lift, -0.3, kn), lerp(0.12, 0.1, kn)); holdIn(F0, 0, HOE, [lerp(1.55 - 0.3 * lift, 0.12, kn), 0, 0], [0.12, -0.04, 0]);
+      const br = Math.sin((t - 5.2) * 9) * easeInOut(range(t, 5.15, 5.4)) * (1 - range(t, 6.0, 6.25));
+      arm(F0, 1, lerp(-0.6 - 2.0 * lift, -1.05 + br * 0.12, kn), lerp(-0.05, 0.25 + br * 0.35, kn));
+      lookAt(F0, head.position, 0.9 * kn); F0.neck.rotation.x += 0.4 * (1 - kn); brows(F0, 0.9 * sur, 0);
       // soil over the face, cleared away
       const clear = easeInOut(range(t, 5.2, 6.1)); W.soilCap.position.copy(FX(0.16, WB, 0.1)).add(V(0.2 * clear, -0.12 * clear, -0.05 * clear)); W.soilCap.scale.setScalar(1 - 0.75 * clear); W.soilCap.visible = clear < 0.98;
       puffs(FX(0.16, WB + 0.1, 0.0), 14, t, 4.7, { spread: 0.35, rise: 0.5, size: 0.28, op: 0.6, life: 0.9 });
@@ -287,7 +294,7 @@ async function init() {
     ['faces', 25.5, 29.2, t => {
       look(PITDAY, { focus: V(48, -5, W.corrs[4].c), size: 8, hemiC: ['#eef2f6', '#7a6248', 1.15] }); show('pit');
       const c = W.corrs[4].c;
-      path([[25.5, [53.6, -3.05, c + 1.9], [49.8, -3.3, c + 0.9], 40], [26.8, [52.4, -3.1, c + 0.9], [49.8, -3.3, c + 0.4], 40], [27.95, [52.3, -3.1, c - 0.9], [49.8, -3.3, c - 0.4], 40], [28.55, [51.9, -2.3, c - 1.0], [49.8, -3.15, c - 0.39], 40], [29.2, [52.1, -3.7, c - 0.6], [49.8, -3.95, c - 0.39], 40]], t);
+      path([[25.5, [53.6, -3.05, c + 1.9], [49.8, -3.3, c + 0.9], 40], [26.8, [52.4, -3.1, c + 0.9], [49.8, -3.3, c + 0.4], 40], [27.95, [52.3, -3.1, c - 0.9], [49.8, -3.3, c - 0.4], 40], [28.35, [51.9, -2.3, c - 1.0], [49.8, -3.15, c - 0.39], 40], [29.2, [52.1, -3.7, c - 0.6], [49.8, -3.95, c - 0.39], 40]], t);
     }],
     // ---- 11. over 2,000 years ago: a Qin workshop, figures being finished and painted ----
     ['workshop', 29.2, 32.2, t => {

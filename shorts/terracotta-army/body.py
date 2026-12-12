@@ -228,7 +228,7 @@ for k in range(6): fx.add(creak(0.8, 0.3, 360 + 20 * (k % 2)), k / 1.6 + 0.1, 0.
 # 2. the strike: swing, hit, soil, brushing
 fx.add(whoosh(0.32, 0.8), 4.42, 0.03)
 fx.add(hoe_hit(1.0), HIT, 0.17); fx.add(dirt(0.6, 1.0, 150, 3000), HIT + 0.02, 0.05)
-fx.add(dirt(0.25, 0.7), 5.05, 0.02, pan=-0.2)
+fx.add(dirt(0.25, 0.7), 5.3, 0.02, pan=-0.2)  # knee settles in the soil
 for x in [5.25, 5.6, 5.95]: fx.add(brush_stroke(0.9), x, 0.025, pan=0.1)
 fx.add(dirt(0.8, 0.6, 300, 5000), 5.3, 0.02)
 for k in range(6): fx.add(filt(creak(0.6, 0.3, 360), None, 900), 3.75 + k / 1.6 + 0.1, 0.006, pan=-0.3)
