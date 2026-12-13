@@ -75,8 +75,9 @@ export function updateOverlay(t, pins = {}) {
   if (ci >= 0) { const c = CAPS[ci]; const ws = capEls[ci].children; const fade = 1 - range(t, c.e - 0.12, c.e);
     c.words.forEach((w, j) => { const k = easeOut(range(t, w.s - 0.08, w.s + 0.1)); ws[j].style.opacity = k * fade; ws[j].style.transform = `translateY(${(1 - k) * 10}px)`; }); }
   $('cap').style.opacity = t > END[0] - 0.1 ? 0 : 1;
+  $('cap').classList.toggle('dk', ci >= 0 && CAPS[ci].s >= 37.2 && CAPS[ci].s < 43.3);
   // fact chip
-  const ch = CHIPS.find(c => t >= c[0] && t < c[1]); const chip = $('chip');
+  const ch = CHIPS.find(c => t >= c[0] && t < c[1]); const chip = $('chip'); chip.classList.toggle('dk', !!ch && ch[0] >= 37.2 && ch[0] < 43.3);
   if (ch) { chip.innerHTML = `<b>—</b>${ch[2]}`; chip.style.opacity = win(t, ch[0], ch[1], 0.35, 0.35); chip.style.transform = `translateY(${(1 - easeOut(range(t, ch[0], ch[0] + 0.5))) * 14}px)`; } else chip.style.opacity = 0;
   // name card
   const cd = $('card'); cd.style.opacity = win(t, CARD[0], CARD[1], 0.4, 0.35); cd.style.transform = `translateY(${(1 - easeOut(range(t, CARD[0], CARD[0] + 0.6))) * 20}px)`;

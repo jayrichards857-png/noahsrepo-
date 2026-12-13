@@ -152,9 +152,16 @@ async function init() {
   const portLine = P => { P.root.updateMatrixWorld(true); const B = P.body.localToWorld(V(-0.2, 0.05, 0.3)); const d = V(0.55, 1.0, 0.1).normalize().transformDirection(P.body.matrixWorld); return [B, d]; };
   const portArms = P => { const [B, d] = portLine(P); return holdRifle(P, B, d, false, true); };
   // aiming: butt in front of the right shoulder, pointing at the target; k blends from port arms
+  // the right hand never lets go: it swings on its arm's sphere from its port-arms grip to its aiming grip, and the rifle follows it
   const aim = (P, target, k = 1) => { const [B0, d0] = portLine(P); const Sr = shoulder(P, 0); const fwd = V(Math.sin(P.root.rotation.y), 0, Math.cos(P.root.rotation.y));
     const B1 = Sr.clone().addScaledVector(fwd, 0.12).add(V(0, -0.06, 0)); const d1 = target.clone().sub(B1).normalize();
-    return holdRifle(P, B0.clone().lerp(B1, k), d0.clone().lerp(d1, k).normalize(), k > 0.5, true); };
+    if (k <= 0) return holdRifle(P, B0, d0, false, true); if (k >= 1) return holdRifle(P, B1, d1, true, true);
+    const H0 = onLine(Sr, B0, d0, 0.56, false), H1 = onLine(Sr, B1, d1, 0.56, true);
+    const u = lerp(H0.clone().sub(B0).dot(d0), H1.clone().sub(B1).dot(d1), k);
+    const H = Sr.clone().add(H0.clone().sub(Sr).normalize().lerp(H1.clone().sub(Sr).normalize(), k).setLength(0.56));
+    const d = d0.clone().lerp(d1, k).normalize(), B = H.clone().addScaledVector(d, -u);
+    const r = nextRifle(); release(r); r.position.copy(B); r.quaternion.setFromUnitVectors(V(0, 1, 0), d);
+    pointArm(P, 0, H); pointArm(P, 1, onLine(shoulder(P, 1), B, d, 0.56, true)); return r; };
   // a rifle stood upright on its butt beside the right foot, the right hand on it
   const orderArms = P => { P.root.updateMatrixWorld(true); const B = P.body.localToWorld(V(-0.52, 0, 0.1)); B.y = P.root.position.y + 0.005; const r = nextRifle(); release(r); r.position.copy(B); r.quaternion.identity();
     pointArm(P, 0, onLine(shoulder(P, 0), B, V(0, 1, 0), 0.56, true)); return r; };
@@ -336,9 +343,16 @@ async function init() {
       const up0 = NAR.body.localToWorld(V(0, 0.3, 0.449)), flat = V(C.x + 0.07, DESK_Y + 0.0015, C.z - 0.82);
       const pc = up0.clone().lerp(flat, down); pc.y += Math.sin(down * Math.PI) * 0.06;
       NEWS.visible = true; NEWS.position.copy(pc); NEWS.rotation.set(Math.PI / 2 * (1 - down), 0, 0);
-      if (t < 40.45) { const e = 0.21 + 0.005; const back = V(0, 0.012, -0.012).multiplyScalar(1 - down).add(V(0, 0.045 * down, 0));
-        reach(NAR, pc.clone().add(V(-e, 0, 0)).add(back), pc.clone().add(V(e, 0, 0)).add(back), 0.9); }
-      else { const sh = easeOut(range(t, 40.6, 41.1)) * (1 - easeInOut(range(t, 42.7, 43.3))); arm(NAR, 0, -0.35 * sh - 0.05, 0.06 + 0.5 * sh); arm(NAR, 1, -0.35 * sh - 0.05, 0.06 + 0.5 * sh); NAR.neck.rotation.z = 0.12 * sh; brows(NAR, 0.8 * sh, 0);
+      // after laying it down: the hands lift off the paper, then he straightens up and the arms drop to his sides (no snap)
+      const lift = easeInOut(range(t, 40.35, 40.6)), slide = easeInOut(range(t, 40.45, 40.95)), rel = easeInOut(range(t, 40.85, 41.35));
+      if (t < 41.35) { const e = 0.21 + 0.005; const back = V(0, 0.012, -0.012).multiplyScalar(1 - down).add(V(0, 0.045 * down + 0.12 * lift, 0));
+        const tR = pc.clone().add(V(-e, 0, 0)).add(back), tL = pc.clone().add(V(e, 0, 0)).add(back);
+        for (const q of [tR, tL]) q.z = lerp(q.z, C.z - 1.3, slide);   // draw the hands back behind the desk's near edge before they drop
+        reach(NAR, tR, tL, 0.9);
+        // the arms are boxes: lift the targets until the lowest corner of either arm clears the desk top (hands rest on the paper, never in the desk)
+        for (let it = 0; it < 4; it++) { const lo = Math.min(...NAR.arms.map(a => new THREE.Box3().setFromObject(a.sh).min.y)); const dy = DESK_Y + 0.008 - lo; if (dy <= 0.001) break; tR.y += dy; tL.y += dy; reach(NAR, tR, tL, 0.9); }
+        if (rel > 0) { NAR.body.rotation.x *= 1 - rel; for (const a of NAR.arms) a.sh.rotation.set(lerp(a.sh.rotation.x, -0.05, rel), 0, lerp(a.sh.rotation.z, 0.06 * a.s, rel)); } }
+      else { const sh = easeInOut(range(t, 41.35, 41.8)) * (1 - easeInOut(range(t, 42.7, 43.3))); arm(NAR, 0, -0.35 * sh - 0.05, 0.06 + 0.5 * sh); arm(NAR, 1, -0.35 * sh - 0.05, 0.06 + 0.5 * sh); NAR.neck.rotation.z = 0.12 * sh; brows(NAR, 0.8 * sh, 0);
         NAR.body.rotation.x = 0.0; }
       lookAt(NAR, camera.position, 0.85); if (t > 39.4 && t < 40.4) NAR.neck.rotation.x = Math.max(NAR.neck.rotation.x, 0.3 * Math.sin(range(t, 39.4, 40.4) * Math.PI));
       const dp = V(C.x + 1.45, 0, C.z + 0.15); placeDog(dp, -0.5); dogSit(D); dogBlink(D, t); dogWag(D, t, 0.6, 7);

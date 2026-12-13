@@ -27,8 +27,9 @@ The guy with the bun (thin moustache, soul patch, silver chains, black tee) is h
 
 ## Files
 
+- `war-of-the-stray-dog.mp4`: the finished Short (1080×1920, 30 fps, 56 s, H.264 with AAC audio).
 - `scene.js`: the whole timeline (13 shots), the cast, the cameras and the lighting for each shot. Every frame is a pure function of time, and shots cross-dissolve over 0.3 s.
-  - Hands always reach real targets. The torso leans until both hands can reach, and rifles are posed so both hands land exactly on the stock.
+  - Hands always reach real targets. The torso leans until both hands can reach, and rifles are posed so both hands land exactly on the stock. When the sentry brings his rifle up to aim, his right hand keeps hold of it all the way. The arms are boxes, so in the archive the hands are lifted until the lowest corner of each arm clears the desk top: the hands rest on the newspaper, never inside the table.
   - The gunshots, the muzzle flashes, the soldier ducking and the dog flinching all key off one list of shot times (`FLASHES` in `overlay.js`), which the soundtrack uses too.
   - Walking speeds match the stride, so feet don't slide. The march and the footsteps in the mix use the same step times.
 - `dog.js`: the blocky village dog. It has a two-part body that tips back to sit, two-segment legs, floppy ears, a jaw that opens to pant or bark, and a two-part tail. Poses include sit, trot, gallop, bark, pant, a head tilt and a cower.
