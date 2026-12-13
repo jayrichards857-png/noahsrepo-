@@ -1,0 +1,17 @@
+{
+  "name": "war-of-the-stray-dog-short",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the War of the Stray Dog, Greece and Bulgaria (1925)",
+  "scripts": {
+    "stills": "node render.js stills 2.0 6.0 9.0 12.6 14.3 16.4 19.3 23.0 28.0 31.0 34.5 36.5 38.6 42.0 46.3 54.4",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "mix": "cat lib_head.py body.py > mix.py && python3 mix.py && ./master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 56.0 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart war-of-the-stray-dog.mp4"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1"
+  }
+}
