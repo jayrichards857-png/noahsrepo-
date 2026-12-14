@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Christmas Truce</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 500; font-style: italic; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-style: italic; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2); }
+@font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: italic; src: url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-italic.woff2); }
+@font-face { font-family: 'Cinzel'; font-weight: 600; src: url(node_modules/@fontsource/cinzel/files/cinzel-latin-600-normal.woff2); }
+@font-face { font-family: 'Cinzel'; font-weight: 700; src: url(node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2); }
+/* SunshineStudios palette: cream, warm gold, terracotta, cinnabar red for keywords */
+:root { --cream: #f6eedf; --gold: #f0c674; --terra: #c8754a; --red: #e2483a; --red-dk: #b8322a; --ink: #1d1712; }
+html, body { margin: 0; background: #000; overflow: hidden; font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage > canvas { position: absolute; inset: 0; display: block; }
+.layer { position: absolute; pointer-events: none; }
+#grade { inset: 0; background: radial-gradient(ellipse 95% 70% at 50% 50%, rgba(0,0,0,0) 58%, rgba(12,8,4,0.40) 100%), linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 72%, rgba(0,0,0,0.38) 100%); }
+#warm { inset: 0; background: rgba(255,206,150,0.07); mix-blend-mode: soft-light; }
+#grain { inset: 0; width: 1080px; height: 1920px; opacity: 0.06; mix-blend-mode: overlay; }
+#flash { inset: 0; background: radial-gradient(ellipse at 50% 60%, rgba(255,240,200,0.95), rgba(255,220,160,0.4) 60%, rgba(255,210,150,0) 100%); opacity: 0; mix-blend-mode: screen; }
+.sh { text-shadow: 0 2px 16px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.7); }
+.caps { font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+/* header: small caps over a big date (like a POV clock) */
+#hdr { left: 0; right: 0; top: 118px; text-align: center; color: var(--cream); opacity: 0; }
+#hdrA { font-size: 25px; }
+#hdrB { font: 600 88px/0.95 'Cormorant Garamond', serif; margin-top: 4px; letter-spacing: 0.01em; }
+#hdrB .bc { font-size: 0.5em; letter-spacing: 0.08em; margin-left: 0.18em; color: var(--gold); }
+/* top-left stat block */
+#ctr { left: 56px; top: 330px; color: var(--cream); opacity: 0; width: 470px; }
+#ctr { isolation: isolate; }
+#ctr::before { content: ''; position: absolute; left: -90px; top: -70px; width: 640px; height: 360px; z-index: -1; background: radial-gradient(ellipse at 35% 50%, rgba(24,16,10,0.5), rgba(24,16,10,0.28) 45%, rgba(24,16,10,0) 72%); }
+#ctrL { font-size: 22px; color: var(--gold); white-space: nowrap; }
+#ctrN { font: 700 124px/0.95 'Cormorant Garamond', serif; margin: 2px 0 0 -4px; }
+#ctrN .u { font: italic 600 44px 'Cormorant Garamond', serif; margin-left: 14px; color: #eadfcb; }
+#ctrS { font: italic 600 32px 'Cormorant Garamond', serif; color: #eadfcb; margin-top: 2px; }
+#ctrR { height: 2px; width: 300px; background: linear-gradient(90deg, var(--cream), rgba(246,238,223,0)); margin-top: 12px; transform-origin: left; }
+/* title */
+#title { left: 0; right: 0; top: 590px; text-align: center; color: var(--cream); opacity: 0; }
+#title .rule { width: 260px; height: 2px; margin: 0 auto; background: linear-gradient(90deg, rgba(226,72,58,0), var(--red), rgba(226,72,58,0)); }
+#tA { font: 600 66px 'Cormorant Garamond', serif; margin-top: 18px; }
+#tB { font: 700 112px/1.0 'Cormorant Garamond', serif; color: var(--red); margin-top: -4px; }
+#tC { font: italic 600 38px 'Cormorant Garamond', serif; margin: 8px 0 18px; color: #efe3cc; }
+/* captions */
+#cap { left: 60px; right: 60px; top: 1226px; text-align: center; font: italic 600 64px/1.12 'Cormorant Garamond', serif; color: #fffaf0; }
+#cap .w { display: inline-block; margin: 0 0.13em; opacity: 0; transform: translateY(10px); }
+#cap .k { color: var(--red); }
+/* a darker halo where the captions sit over the white newspapers (the archive) */
+#cap.dk, #chip.dk { text-shadow: 0 0 22px rgba(22,14,8,0.9), 0 0 8px rgba(22,14,8,0.85), 0 2px 3px rgba(0,0,0,0.85); }
+/* fact chip */
+#chip { left: 0; right: 0; top: 1386px; text-align: center; font: italic 600 38px 'Cormorant Garamond', serif; color: #f3e7d2; opacity: 0; }
+#chip b { color: var(--red); font-style: normal; margin-right: 12px; }
+/* emperor card */
+#card { left: 90px; right: 90px; top: 300px; text-align: center; color: var(--cream); opacity: 0; }
+#card .rule { height: 2px; background: linear-gradient(90deg, rgba(240,198,116,0), var(--gold), rgba(240,198,116,0)); }
+#cardL { font-size: 24px; color: var(--gold); margin-top: 22px; }
+#cardN { font: 700 100px/1.0 'Cormorant Garamond', serif; margin-top: 6px; }
+#cardS { font: italic 600 36px 'Cormorant Garamond', serif; color: #eadfcb; margin: 8px 0 22px; }
+/* scene labels (scale bar, pit, map) */
+.lbl { position: absolute; color: var(--cream); opacity: 0; }
+.lbl .big { font: 700 70px/1 'Cormorant Garamond', serif; }
+.lbl .it { font: italic 600 32px 'Cormorant Garamond', serif; color: #efe3cc; }
+.lbl .cp { font-family: 'Cinzel', serif; font-weight: 600; font-size: 22px; letter-spacing: 0.22em; color: var(--gold); }
+.lbl .tx { padding: 12px 0 14px; background: radial-gradient(ellipse 46% 50% at 50% 50%, rgba(24,16,10,0.62), rgba(24,16,10,0.32) 60%, rgba(24,16,10,0) 100%); }
+.lbl .tx .cp { font-size: 30px; } .lbl .tx .it { font-size: 34px; }
+#scale { left: 0; top: 0; }
+#scaleBar { position: absolute; width: 3px; background: var(--gold); box-shadow: 0 0 10px rgba(0,0,0,0.5); transform-origin: bottom; }
+#scaleBar::before, #scaleBar::after { content: ''; position: absolute; left: -12px; width: 27px; height: 3px; background: var(--gold); }
+#scaleBar::before { top: 0; } #scaleBar::after { bottom: 0; }
+#scaleT { position: absolute; white-space: nowrap; }
+.pin { position: absolute; width: 2px; background: linear-gradient(180deg, var(--gold), rgba(240,198,116,0.2)); }
+.dot.red { background: var(--red); box-shadow: 0 0 0 6px rgba(226,72,58,0.3); }
+.redpin { background: linear-gradient(180deg, var(--red), rgba(226,72,58,0.2)) !important; }
+.dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px rgba(240,198,116,0.3); }
+/* end card */
+#end { left: 0; right: 0; top: 470px; text-align: center; color: var(--cream); opacity: 0; }
+#end { isolation: isolate; }
+#end::before { content: ''; position: absolute; left: -40px; right: -40px; top: -170px; bottom: -150px; z-index: -1; background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(22,15,10,0.7), rgba(22,15,10,0.45) 55%, rgba(22,15,10,0) 100%); }
+#eA { font-size: 25px; color: var(--gold); }
+#eB { font: 700 96px/1.0 'Cormorant Garamond', serif; margin-top: 14px; }
+#eB span { color: var(--red); }
+#eC { font: italic 600 40px/1.3 'Cormorant Garamond', serif; color: #f0e4cf; margin-top: 18px; }
+#end .rule { width: 340px; height: 2px; margin: 24px auto 0; background: linear-gradient(90deg, rgba(226,72,58,0), var(--red), rgba(226,72,58,0)); }
+</style></head>
+<body><div id="stage">
+<canvas id="prev" class="layer" width="1080" height="1920" style="inset:0;opacity:0"></canvas>
+<div id="warm" class="layer"></div>
+<div id="flash" class="layer"></div>
+<div id="grade" class="layer"></div>
+<canvas id="grain" class="layer" width="270" height="480"></canvas>
+<div id="hdr" class="layer sh"><div id="hdrA" class="caps"></div><div id="hdrB"></div></div>
+<div id="ctr" class="layer sh"><div id="ctrL" class="caps"></div><div id="ctrN"></div><div id="ctrS"></div><div id="ctrR"></div></div>
+<div id="title" class="layer sh"><div class="rule"></div><div id="tA">The</div><div id="tB">Christmas Truce</div><div id="tC">Western Front · 1914</div><div class="rule"></div></div>
+<div id="card" class="layer sh"></div>
+<div id="cap" class="layer sh"></div>
+<div id="chip" class="layer sh"></div>
+<div id="black" class="layer" style="inset:0;background:#000;opacity:0"></div>
+<div id="end" class="layer sh"><div id="eA" class="caps">Western Front · December 1914</div><div id="eB">The Christmas <span>Truce</span></div><div id="eC">For one Christmas, enemies<br>met in the middle</div><div class="rule"></div></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./scene.js"></script>
+</body></html>
