@@ -189,12 +189,20 @@ put(strings(['A3', 'D4', 'E4', 'A4'], 1.6, 0.26, 0.4, 0.8, 2400), 46.95, 1.0)
 put(strings(['D4', 'A4', 'E5'], 2.9, 0.26, 0.8, 0.6, 2600), 47.85, 1.0); put(pad(['D2', 'A2'], 2.9, 0.3, 0.8, 0.6), 47.85, 0.8)
 for b, nm in [(0.5, 'F#5'), (1.5, 'E5'), (2.5, 'D5')]: put(piano(hz(nm), 2.0, 0.24), 47.85 + b * BEAT, 1.0)
 put(swell_cym(1.5, 0.28), 49.05, 1.0); put(troll(hz('A2'), 1.3, 0.1, 0.6), 49.25, 0.25)
-# 14. home (50.55 - 56.0): the theme in full; the orchestra opens at the hug
-chords(['D', 'A', 'Bm'], 50.55, (54.0 - 50.55) / 3, 0.42, 'strings', 2000, 0.3); arps(['D', 'A', 'Bm'], 50.55, (54.0 - 50.55) / 3, 0.18, 'harp')
-melody([(0, 'F#5', 1.5), (1.5, 'E5', 0.5), (2, 'D5', 1.5), (3.5, 'E5', 0.5), (4, 'F#5', 2)], 50.55 + 0.1, 0.24, 'piano')
-put(swell_cym(0.8, 0.35), 53.2, 1.0); put(cymbal(0.4, 3.5), 54.0, 1.0); put(timp(hz('D2'), 0.7), 54.0, 1.0)
-chords(['G', 'D/F#', 'A', 'D'], 54.0, (56.6 - 54.0) / 4, 0.5, 'strings', 2600, 0.15)
-put(brass(['D3', 'A3', 'D4', 'F#4'], 1.6, 0.4, 0.08, 0.8, 2200), 54.0, 1.0); melody([(0, 'A4', 2), (2, 'B4', 1), (3, 'A4', 2)], 54.0, 0.2, 'horn')
+# 14. home (50.55 - 56.0): pared back as he walks up the street (solo piano over soft strings); a suspended chord swells like
+# a held breath while the door opens and she comes out; the music breathes out just before the hug; then the strings sing the
+# theme's opening phrase over a warm G - D/F# - A - D as they hold each other, resolving home on D as the shot ends.
+put(strings(['D3', 'A3', 'F#4'], 1.9, 0.2, 0.7, 0.6, 1400), 50.55, 1.0); put(pad(['D2', 'A2'], 1.9, 0.22, 0.7, 0.6), 50.55, 0.7)
+for b, nm in [(0, 'F#5'), (1.5, 'E5'), (2, 'D5')]: put(piano(hz(nm), 2.4, 0.26), 50.65 + b * BEAT, 1.0, pan=-0.1)
+put(strings(CH['Asus'], 1.95, 0.36, 1.5, 0.35, 1900), 52.0, 1.0); put(strings(['A1'], 1.95, 0.2, 1.2, 0.35, 450), 52.0, 1.0)
+put(strings(['E5'], 1.85, 0.16, 1.4, 0.3, 2800), 52.1, 1.0)
+for b, nm in [(0, 'A4'), (1, 'B4'), (1.75, 'C#5')]: put(piano(hz(nm), 1.8, 0.2), 52.55 + b * BEAT, 1.0, pan=-0.15)
+put(swell_cym(0.8, 0.3), 53.2, 1.0)
+for k, nm in enumerate(['D5', 'E5', 'F#5', 'A5', 'B5', 'D6']): put(harp(hz(nm), 1.4, 0.13), 53.7 + k * 0.05, 1.0, pan=-0.3 + 0.12 * k)
+put(timp(hz('D2'), 0.5), 54.0, 1.0)
+chords(['G', 'D/F#', 'A', 'D'], 54.0, (56.6 - 54.0) / 4, 0.46, 'strings', 2400, 0.35)
+put(brass(['D3', 'A3', 'D4', 'F#4'], 1.8, 0.28, 0.35, 1.0, 1900), 54.0, 1.0); melody([(0, 'A4', 2), (2, 'B4', 1), (3, 'A4', 2)], 54.0, 0.15, 'horn')
+melody([(0, 'F#5', 1.5), (1.5, 'E5', 0.5), (2, 'D5', 2.4)], 54.0, 0.3, 'strings')
 # 15. the numbers (56.0 - 64.7): warm and steady under the voice; a hit on '28 years'
 seq = ['D', 'A', 'Bm', 'G', 'D', 'A']
 chords(seq, 56.0, (62.7 - 56.0) / 6, 0.36, 'strings', 1800, 0.4); arps(seq, 56.0, (62.7 - 56.0) / 6, 0.15, 'harp')
@@ -267,8 +275,8 @@ fx.add(gull(0.7), 47.35, 0.004, pan=0.6)
 for at in steps(50.55, 53.85, 1.25, STRIDE(0.8)): fx.add(footstep(0.8, False), at, 0.02, pan=0.2)
 fx.add(latch(1.0), 51.5, 0.05, pan=-0.1); fx.add(creak(0.7, 1.0), 51.6, 0.012, pan=-0.1)
 for at in steps(52.2, 53.45, 0.9, STRIDE(0.6) * 0.8): fx.add(footstep(0.6), at, 0.012, pan=-0.1)
-fx.add(cheer(5.45, 1.0) * env_pts([(0, 0.25), (3.3, 0.35), (3.45, 1.0), (4.6, 0.8), (5.45, 0.5)], int(5.45 * SR)), 50.55, 0.12)
-fx.add(claps(5.45, 1.0) * env_pts([(0, 0.2), (3.35, 0.3), (3.5, 1.0), (5.45, 0.7)], int(5.45 * SR)), 50.55, 0.06, pan=0.2)
+fx.add(cheer(5.45, 1.0) * env_pts([(0, 0.25), (3.3, 0.35), (3.45, 1.0), (4.6, 0.8), (5.45, 0.5)], int(5.45 * SR)), 50.55, 0.1)
+fx.add(claps(5.45, 1.0) * env_pts([(0, 0.2), (3.35, 0.3), (3.5, 1.0), (5.45, 0.7)], int(5.45 * SR)), 50.55, 0.05, pan=0.2)
 # 15-16. the numbers and the end card
 fx.add(whoosh(0.5, 0.8), 55.8, 0.02); fx.add(whoosh(0.4, 0.6), 64.5, 0.012)
 # overlay graphics
@@ -317,7 +325,8 @@ drone = st2(lambda s: filt(nz(N), 30, 160))
 bed(drone, [(5.55, 12.4, 0.5), (34.3, 36.4, 1.0), (56.0, 64.7, 0.5)], 0.03)
 
 # ================= MIX =================
-voice = load('narration.mp3')[:N]; voice = np.pad(voice, (0, N - len(voice)))
+# the supplied narration with 'knowing you won't return' cut from the opening line
+voice = load('narration.wav')[:N]; voice = np.pad(voice, (0, N - len(voice)))
 hop = 441; fr = N // hop; rms = np.sqrt((voice[:fr * hop].reshape(fr, hop) ** 2).mean(1))
 act = np.clip((20 * np.log10(rms + 1e-6) + 42) / 14, 0, 1); env = np.zeros(fr); y = 0
 for i, a in enumerate(act): y += (0.5 if a > y else 0.035) * (a - y); env[i] = y

@@ -2,6 +2,11 @@
 # The transcriber spelled the name 'Carl'; his name is Karl, so the captions say Karl.
 import json, re, subprocess, numpy as np
 W = json.load(open('transcript.json'))['words']
+# The opening was edited (narration.wav): 'knowing you won't return' is cut out of the recording, so it reads
+# 'Imagine leaving your home one day... for 28 years.' (he didn't know at the start how long it would take).
+# That caption chunk is dropped below, and 'for' starts where it is actually heard.
+CUT_CHUNK = 2
+W[10]['start'] = 3.34
 for w in W:
     if w['word'].strip(',.') == 'Carl': w['word'] = w['word'].replace('Carl', 'Karl')
 CH = ['Imagine leaving', 'your home one day,', "knowing you won't return", 'for 28 years.', 'No planes,', 'no shortcuts,', 'just one man', 'trying to walk', 'across the entire world', 'to get back home.',
@@ -24,6 +29,7 @@ for ci, text in enumerate(CH):
         words.append({'w': w['word'], 's': s, 'e': round(w['end'], 2), 'k': w['word'].lower() in KEY.get(ci, set())})
     caps.append({'words': words, 's': round(max(0, ws[0]['start'] - 0.12), 2), 'end_w': ws[-1]['end']})
 assert i == len(W), (i, len(W))
+caps.pop(CUT_CHUNK)
 for k, c in enumerate(caps):
     nxt = caps[k + 1]['s'] if k + 1 < len(caps) else 1e9
     c['e'] = round(nxt if nxt - c['end_w'] < 0.6 else c['end_w'] + 0.16, 2); del c['end_w']
@@ -34,4 +40,5 @@ x = np.frombuffer(pcm, np.float32); hop = 1600; n = int(DUR * 30)
 rms = np.array([np.sqrt(np.mean(x[k * hop:(k + 1) * hop] ** 2)) if k * hop < len(x) else 0 for k in range(n)])
 a = np.clip(rms / np.percentile(rms[rms > 0], 95), 0, 1); a[a < 0.08] = 0
 a = np.convolve(a, [0.25, 0.5, 0.25], 'same')
+a[int(1.93 * 30):int(3.31 * 30) + 1] = 0   # mouth shut where 'knowing you won't return' was cut (from the original recording elsewhere, so nothing else moves)
 json.dump([round(float(v), 3) for v in a], open('amp.json', 'w')); print('amp frames', len(a))

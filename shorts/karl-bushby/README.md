@@ -1,6 +1,6 @@
 # The 28-Year Walk Home (Karl Bushby, 1998–2026)
 
-A 71-second vertical (1080×1920) low-poly 3D documentary Short, set to the supplied narration (67.6 s of voice plus an end card). On 1 November 1998 Karl Bushby, a former British Army paratrooper from Hull, set off on foot from Punta Arenas at the southern tip of Chile. His aim was to walk home to England with one rule: never use transport to move forward. He crossed the Darién Gap jungle, the deserts of Mexico and the frozen Bering Strait. Where the land routes were closed to him, he swam the Caspian Sea and, at the very end, the English Channel. He reached his mother's home in Hull on 2 November 2026, 28 years later.
+A 71-second vertical (1080×1920) low-poly 3D documentary Short, set to the supplied narration (67.6 s of voice plus an end card). The opening line is trimmed from the original recording to "Imagine leaving your home one day… for 28 years." (see "Narration vs. the record"). On 1 November 1998 Karl Bushby, a former British Army paratrooper from Hull, set off on foot from Punta Arenas at the southern tip of Chile. His aim was to walk home to England with one rule: never use transport to move forward. He crossed the Darién Gap jungle, the deserts of Mexico and the frozen Bering Strait. Where the land routes were closed to him, he swam the Caspian Sea and, at the very end, the English Channel. He reached his mother's home in Hull on 2 November 2026, 28 years later.
 
 The narrator is the blocky guy with curly brown hair and a black tee. He opens the Short outside a front door on a terraced street, and closes it on the same street at dusk under the bunting.
 
@@ -28,7 +28,7 @@ The looks in between are interpolated from those two photos. No other reference 
 
 | Time (s) | Shot |
 |---|---|
-| 0–5.55 | The narrator talks to camera outside a front door on a terraced street. He opens his hands on "Imagine", thumbs over his shoulder at the door on "home", and raises both hands on "28 years". |
+| 0–5.55 | The narrator talks to camera outside a front door on a terraced street. He opens his hands on "Imagine", thumbs over his shoulder at the door on "home", and raises both hands on "28 years". There is a short pause between "one day" and "for 28 years", where the words "knowing you won't return" were cut. |
 | 5.55–12.4 | The globe. A plane takes off and gets crossed out ("no planes"), then a straight line over the ocean gets crossed out ("no shortcuts"). The route draws itself on foot from Punta Arenas, up the Americas, across Asia and Europe, to Hull. |
 | 12.4–18.4 | Punta Arenas, 1 November 1998: young Karl shrugs on the harness of his two-wheeled cart beside the town sign and sets off up the road. The name card appears. |
 | 18.4–23.85 | Patagonia: a pickup pulls up beside him and the driver leans over to offer a lift. Seen over Karl's shoulder, he shakes his head, smiles and waves it on. |
@@ -42,7 +42,7 @@ The looks in between are interpolated from those two photos. No other reference 
 | 43.25–47.85 | The years go by: Karl walks through the landscapes while the year counter runs from 1998 to 2026. Each time a post slides across the lens he's a few years older, until he stops on the French clifftop as his 2026 self and looks out to sea. |
 | 47.85–50.55 | The English Channel: he swims towards the white cliffs, with the support boat ahead. |
 | 50.55–54.15 | Hull, 2 November 2026: a "WELCOME HOME SON" banner over the door, bunting and a crowd of neighbours. Karl walks up the street, and his mum opens the door and steps out to meet him. |
-| 54.15–56.0 | The hug, seen from inside her hall through the open front door, while the street cheers. |
+| 54.15–56.0 | The hug, seen from inside her hall through the open front door, while the street cheers. The camera pushes in slowly. Once they are holding each other, their laughing settles and both close their eyes, smiling. |
 | 56.0–64.7 | The numbers: the globe turns with the whole route lit up. The miles counter runs to 31,000, the four continents he walked light up one by one, and "28 years" fills the screen. |
 | 64.7–71.0 | The narrator, on the street at dusk under the bunting, finishes the story. The camera rises above the street for the end card and a fade to black. |
 
@@ -68,12 +68,12 @@ The looks in between are interpolated from those two photos. No other reference 
   - **Counters:** days at sea, and miles on foot.
   - **Text:** the title card, the name card, captions that build word by word with keywords in gold, fact chips, map labels with red crosses, and the end card.
 - `mkcaps.py`: builds `captions.json` and `amp.json` from `transcript.json`, the word timings of the narration. The name is spelled **Karl**.
-- `lib_head.py` + `body_lib.py` + `instr_extra.py` + `body_main.py` → `mix.py` and `master.sh`: the soundtrack, mixed under `narration.mp3` and mastered to −14 LUFS with a −1.5 dBTP ceiling. Every sound is synthesized with numpy, with no samples and no licensed music.
+- `lib_head.py` + `body_lib.py` + `instr_extra.py` + `body_main.py` → `mix.py` and `master.sh`: the soundtrack, mixed under `narration.wav` (the supplied `narration.mp3` with the cut described below) and mastered by `master.sh` with one fixed gain and a limiter to −14 LUFS, true peak about −2 dBTP. A fixed gain means the loud and quiet parts keep the levels they were mixed at. Every sound is synthesized with numpy, with no samples and no licensed music.
   - **The score** is an original piece in D major at 84 bpm.
     - A quiet piano motif opens the hook and becomes the journey theme. Pizzicato comes in for the globe, and the theme plays as he sets off.
     - It turns minor for the storm, with low strings and a timpani roll into the lightning. Toms drive the jungle and the desert, and high, icy strings and celesta play over the Bering Strait.
     - It falls away to a low drone when the borders close, then rebuilds into the Caspian, where the theme returns with full strings and horn.
-    - A clock-like pulse runs under the decades, with the chord moving on at each wipe. It hushes for the Channel, then the theme plays in full at the homecoming, and the whole orchestra opens out at the hug.
+    - A clock-like pulse runs under the decades, with the chord moving on at each wipe. It hushes for the Channel. On the walk up the Hull street it starts soft: strings, a pad and a few piano notes. It swells as his mum opens the door, a harp glissando and a soft timpani lead into the hug, and the theme plays on violins over warm, unhurried chords. The crowd is kept a little under the music there.
     - It stays warm under the numbers, with a hit on "28 years", and ends on the opening motif and a last open chord.
     - The music sits about 13 dB under the voice and ducks while he speaks.
   - **Sound effects** are timed to the picture: the harness going on, cart wheels and footsteps at the walking pace, the truck braking, idling and pulling away, rain and thunder, jungle insects and leaves, desert cicadas, footsteps in snow and the sledges scraping, waves and splashes on each stroke, the boat's engine, ticks for the year counter, the door latch and hinge, the crowd's cheer and applause, and the street at dusk.
@@ -112,7 +112,8 @@ The `frames` step renders headless with Chromium and Playwright and takes a whil
 
 ## Narration vs. the record
 
-- **"Knowing you won't return for 28 years":** nobody knew that at the start. The delays along the way (visa bans, closed borders, detentions) are a big part of why it took 28 years.
+- **The opening line:** the original recording said "Imagine leaving your home one day, knowing you won't return for 28 years." Nobody knew that at the start: the delays along the way (visa bans, closed borders, detentions) are a big part of why it took 28 years. So the words "knowing you won't return" were cut out of the recording (1.93–3.31 s, with short fades) and the caption for them was dropped. It now says "Imagine leaving your home one day… for 28 years." The rest of the narration is the original recording, unchanged.
+- **The Caspian Sea:** the narration, the days counter (it reaches 31 as he says "31 days"), the headers (Kazakhstan 2024, Caspian Sea 2024), the route (Aktau to Baku, with Russia and Iran crossed out) and the fact chip (about 288 km, with Angela Maxwell) were checked against each other and agree.
 - **"His name was Karl Bushby":** he is alive. The past tense is just storytelling.
 - **"Without using transportation to move forward":** right. He did use transport to leave the route and return to the same spot (for visa runs, for example), which his rule allowed.
 - **"He swam across the Caspian Sea for 31 days":** most sources say about 31 days at sea. One account says 32 days, with 27 of them spent swimming.

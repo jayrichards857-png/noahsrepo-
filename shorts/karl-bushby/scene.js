@@ -252,7 +252,10 @@ async function init() {
         const ax = lerp(r0.x, ro.x, opn), ay = lerp(r0.y, ro.y, opn), az = lerp(r0.z, ro.z, opn); K.arms[i].sh.rotation.set(lerp(ax, rh.x, cls), lerp(ay, rh.y, cls), lerp(az, rh.z, cls)); } }
     if (mk > 0) { K.root.updateMatrixWorld(true);
       for (const i of [0, 1]) { const s = i ? -1 : 1; const tg = K.root.localToWorld(V(0.45 * s, 0.92, -0.02)); const r0 = M.arms[i].sh.rotation.clone(); pointArm(M, i, tg); const r1 = M.arms[i].sh.rotation.clone(); M.arms[i].sh.rotation.set(lerp(r0.x, r1.x, mk), lerp(r0.y, r1.y, mk), lerp(r0.z, r1.z, mk)); } }
-    if (hug > 0) { laugh(K, t, 0.8 * hug); laugh(M, t, 0.9 * hug, 1); K.neck.rotation.x = 0.12 * hug; M.neck.rotation.x = -0.25 * hug; M.neck.rotation.y = 0; }
+    if (hug > 0) { // once they're holding each other the laugh settles: the bounce fades and both close their eyes, smiling
+      const td = ease(range(t, 54.6, 55.15)); laugh(K, t, 0.8 * hug * (1 - 0.7 * td)); laugh(M, t, 0.9 * hug * (1 - 0.7 * td), 1);
+      for (const P of [K, M]) for (const e of P.eyes) e.scale.y = Math.min(e.scale.y, lerp(1, 0.12, td));
+      K.neck.rotation.x = 0.12 * hug; M.neck.rotation.x = -0.25 * hug; M.neck.rotation.y = 0; }
     else { lookAt(K, M.head.getWorldPosition(V(0, 0, 0)).add(V(0, 0.2, 0)), 0.6 * range(t, 52.6, 53.2)); laugh(K, t, 0.5 * range(t, 52.4, 53.0)); }
     // the crowd: neighbours and well-wishers along the street, cheering
     const spots = [[-3.3, -3.95, 0.5], [-5.1, -3.75, 0.6], [-3.4, -2.2, 0.8], [-5.1, -1.95, 0.9], [-6.9, -2.3, 1.0], [-5.5, -0.1, 1.1], [-8.4, -3.9, 0.6], [-3.8, -0.5, 0.9], [-7.6, -0.6, 1.0], [-9.2, -2.2, 0.9],
@@ -422,7 +425,7 @@ async function init() {
     // ---- 14b. the hug, seen from inside her hall through the open front door: his face over her head ----
     ['hug', 54.15, 56.0, t => {
       doorAction(t);
-      path([[54.15, [-1.4, 1.62, -7.95], [-1.4, 1.45, -3.85], 40], [56.0, [-1.4, 1.64, -7.45], [-1.4, 1.47, -3.85], 38]], t);
+      path([[54.15, [-1.4, 1.62, -7.95], [-1.4, 1.45, -3.85], 40], [56.3, [-1.4, 1.66, -7.15], [-1.4, 1.48, -3.85], 35.5]], t);   // a slow push-in that's still moving at the cut
     }],
     // ---- 15. 31,000 miles, four continents, 28 years ----
     ['stats', 56.0, 64.7, t => {
@@ -437,9 +440,10 @@ async function init() {
       useSet('street'); look(L.DUSK, { focus: V(0, 0, -3), size: 16 }); S.street.userData.party.visible = true;
       S.street.userData.glass.emissiveIntensity = 1.1; S.street.userData.lamps.forEach(l => l.userData.lens.material.emissiveIntensity = 2.2);
       LIGHTS.forEach((l, i) => { const lp = S.street.userData.lamps[[4, 5, 6, 7][i]]; if (!lp) return; lp.updateMatrixWorld(true); l.position.copy(lp.userData.lens.getWorldPosition(V(0, 0, 0))).add(V(0, -0.3, 0)); l.color.set('#ffc890'); l.distance = 14; l.decay = 1.4; l.intensity = 9; });
+      // the camera first, so the narrator looks at where it is this frame (not where it was on the last frame rendered)
+      path([[64.7, [1.0, 1.6, 2.7], [0.2, 1.75, -3.35], 40], [67.3, [1.1, 1.65, 3.4], [0.1, 1.8, -3.5], 40], [71.0, [1.5, 8.6, 3.4], [-0.4, 3.2, -6.0], 46]], t);
       place(C.nar, G0(0.35, -3.35), -0.05); say(C.nar, t); blink(C.nar, t, 0.6); lookAt(C.nar, camera.position, 0.8 * (1 - range(t, 67.4, 68.2)));
       const g = bumpT(t, 66.9, 0.7); arm(C.nar, 1, -0.3 * g - 0.05, 0.06 + 0.9 * g); C.nar.neck.rotation.y += 0.45 * g;
-      path([[64.7, [1.0, 1.6, 2.7], [0.2, 1.75, -3.35], 40], [67.3, [1.1, 1.65, 3.4], [0.1, 1.8, -3.5], 40], [71.0, [1.5, 8.6, 3.4], [-0.4, 3.2, -6.0], 46]], t);
     }],
   ];
 
