@@ -272,7 +272,7 @@ async function init() {
       path([[0, [0.35, 1.55, 1.5], [-0.75, 1.92, -3.7], 40], [5.55, [0.15, 1.6, 0.55], [-0.75, 1.88, -3.7], 40]], t);
       place(C.nar, G0(NARPOS.x, NARPOS.z), 0.12); say(C.nar, t); blink(C.nar, t, 0.4); lookAt(C.nar, camera.position, 0.85);
       // 'Imagine': both hands open; 'home': a thumb over his shoulder at the door; '28 years': both hands up
-      const op = bumpT(t, 0.55, 0.7), hm = bumpT(t, 1.45, 0.7), yr = bumpT(t, 4.55, 0.8);
+      const op = bumpT(t, 0.55, 0.7), hm = bumpT(t, 1.45, 0.7), yr = bumpT(t, 4.65, 0.8);
       arm(C.nar, 0, -0.35 * op - 0.05 - 0.5 * yr, 0.06 + 0.55 * op + 0.35 * yr);
       arm(C.nar, 1, lerp(-0.35 * op - 0.05 - 0.5 * yr, 0.25, hm), lerp(0.06 + 0.55 * op + 0.35 * yr, 1.0, hm)); C.nar.neck.rotation.y += 0.25 * hm;
     }],

@@ -618,7 +618,7 @@ drone = st2(lambda s: filt(nz(N), 30, 160))
 bed(drone, [(5.55, 12.4, 0.5), (34.3, 36.4, 1.0), (56.0, 64.7, 0.5)], 0.03)
 
 # ================= MIX =================
-# the supplied narration with 'knowing you won't return' cut from the opening line
+# the original narration with the newer 'not knowing...' take of the opening line spliced in (0-5.36 s)
 voice = load('narration.wav')[:N]; voice = np.pad(voice, (0, N - len(voice)))
 hop = 441; fr = N // hop; rms = np.sqrt((voice[:fr * hop].reshape(fr, hop) ** 2).mean(1))
 act = np.clip((20 * np.log10(rms + 1e-6) + 42) / 14, 0, 1); env = np.zeros(fr); y = 0

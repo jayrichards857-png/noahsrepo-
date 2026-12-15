@@ -1,6 +1,6 @@
 # The 28-Year Walk Home (Karl Bushby, 1998–2026)
 
-A 71-second vertical (1080×1920) low-poly 3D documentary Short, set to the supplied narration (67.6 s of voice plus an end card). The opening line is trimmed from the original recording to "Imagine leaving your home one day… for 28 years." (see "Narration vs. the record"). On 1 November 1998 Karl Bushby, a former British Army paratrooper from Hull, set off on foot from Punta Arenas at the southern tip of Chile. His aim was to walk home to England with one rule: never use transport to move forward. He crossed the Darién Gap jungle, the deserts of Mexico and the frozen Bering Strait. Where the land routes were closed to him, he swam the Caspian Sea and, at the very end, the English Channel. He reached his mother's home in Hull on 2 November 2026, 28 years later.
+A 71-second vertical (1080×1920) low-poly 3D documentary Short, set to the supplied narration (67.6 s of voice plus an end card). The opening line is a newer take in the same voice, "Imagine leaving your home one day, not knowing you won't return for 28 years." (see "Narration vs. the record"). On 1 November 1998 Karl Bushby, a former British Army paratrooper from Hull, set off on foot from Punta Arenas at the southern tip of Chile. His aim was to walk home to England with one rule: never use transport to move forward. He crossed the Darién Gap jungle, the deserts of Mexico and the frozen Bering Strait. Where the land routes were closed to him, he swam the Caspian Sea and, at the very end, the English Channel. He reached his mother's home in Hull on 2 November 2026, 28 years later.
 
 The narrator is the blocky guy with curly brown hair and a black tee. He opens the Short outside a front door on a terraced street, and closes it on the same street at dusk under the bunting.
 
@@ -28,7 +28,7 @@ The looks in between are interpolated from those two photos. No other reference 
 
 | Time (s) | Shot |
 |---|---|
-| 0–5.55 | The narrator talks to camera outside a front door on a terraced street. He opens his hands on "Imagine", thumbs over his shoulder at the door on "home", and raises both hands on "28 years". There is a short pause between "one day" and "for 28 years", where the words "knowing you won't return" were cut. |
+| 0–5.55 | The narrator talks to camera outside a front door on a terraced street. He opens his hands on "Imagine", thumbs over his shoulder at the door on "home", and raises both hands on "28 years". |
 | 5.55–12.4 | The globe. A plane takes off and gets crossed out ("no planes"), then a straight line over the ocean gets crossed out ("no shortcuts"). The route draws itself on foot from Punta Arenas, up the Americas, across Asia and Europe, to Hull. |
 | 12.4–18.4 | Punta Arenas, 1 November 1998: young Karl shrugs on the harness of his two-wheeled cart beside the town sign and sets off up the road. The name card appears. |
 | 18.4–23.85 | Patagonia: a pickup pulls up beside him and the driver leans over to offer a lift. Seen over Karl's shoulder, he shakes his head, smiles and waves it on. |
@@ -68,7 +68,7 @@ The looks in between are interpolated from those two photos. No other reference 
   - **Counters:** days at sea, and miles on foot.
   - **Text:** the title card, the name card, captions that build word by word with keywords in gold, fact chips, map labels with red crosses, and the end card.
 - `mkcaps.py`: builds `captions.json` and `amp.json` from `transcript.json`, the word timings of the narration. The name is spelled **Karl**.
-- `lib_head.py` + `body_lib.py` + `instr_extra.py` + `body_main.py` → `mix.py` and `master.sh`: the soundtrack, mixed under `narration.wav` (the supplied `narration.mp3` with the cut described below) and mastered by `master.sh` with one fixed gain and a limiter to −14 LUFS, true peak about −2 dBTP. A fixed gain means the loud and quiet parts keep the levels they were mixed at. Every sound is synthesized with numpy, with no samples and no licensed music.
+- `lib_head.py` + `body_lib.py` + `instr_extra.py` + `body_main.py` → `mix.py` and `master.sh`: the soundtrack, mixed under `narration.wav` (the original `narration.mp3` with the newer take of the opening line spliced in, as described below) and mastered by `master.sh` with one fixed gain and a limiter to −14 LUFS, true peak about −2 dBTP. A fixed gain means the loud and quiet parts keep the levels they were mixed at. Every sound is synthesized with numpy, with no samples and no licensed music.
   - **The score** is an original piece in D major at 84 bpm.
     - A quiet piano motif opens the hook and becomes the journey theme. Pizzicato comes in for the globe, and the theme plays as he sets off.
     - It turns minor for the storm, with low strings and a timpani roll into the lightning. Toms drive the jungle and the desert, and high, icy strings and celesta play over the Bering Strait.
@@ -112,7 +112,7 @@ The `frames` step renders headless with Chromium and Playwright and takes a whil
 
 ## Narration vs. the record
 
-- **The opening line:** the original recording said "Imagine leaving your home one day, knowing you won't return for 28 years." Nobody knew that at the start: the delays along the way (visa bans, closed borders, detentions) are a big part of why it took 28 years. So the words "knowing you won't return" were cut out of the recording (1.93–3.31 s, with short fades) and the caption for them was dropped. It now says "Imagine leaving your home one day… for 28 years." The rest of the narration is the original recording, unchanged.
+- **The opening line:** the original recording said "Imagine leaving your home one day, knowing you won't return for 28 years." Nobody knew that at the start: the delays along the way (visa bans, closed borders, detentions) are a big part of why it took 28 years. A newer take of the narration in the same voice says "not knowing" instead. Only its opening line is used (`newvo/new.mp3`, 0–5.36 s, with the pause after "one day" shortened by 0.14 s and its level matched): the newer take is timed differently from the original further in, and the whole video is cut to the original. The original recording takes over from "No planes" at exactly its original time. The captions and the narrator's lip-sync for the opening come from the spliced audio.
 - **The Caspian Sea:** the narration, the days counter (it reaches 31 as he says "31 days"), the headers (Kazakhstan 2024, Caspian Sea 2024), the route (Aktau to Baku, with Russia and Iran crossed out) and the fact chip (about 288 km, with Angela Maxwell) were checked against each other and agree.
 - **"His name was Karl Bushby":** he is alive. The past tense is just storytelling.
 - **"Without using transportation to move forward":** right. He did use transport to leave the route and return to the same spot (for visa runs, for example), which his rule allowed.
