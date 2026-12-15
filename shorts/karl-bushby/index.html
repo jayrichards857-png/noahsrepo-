@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The 28-Year Walk Home</title>
+<style>
+@font-face { font-family: 'Rubik'; font-weight: 500; src: url(node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 700; src: url(node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 800; src: url(node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 900; src: url(node_modules/@fontsource/rubik/files/rubik-latin-900-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 800; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 600; font-style: italic; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: italic; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2); }
+/* SunshineStudios palette: golden yellow, warm orange, cream, dark accents */
+:root { --cream: #fbf3e0; --gold: #f6c445; --orange: #f08a24; --ink: #1b130b; --red: #e8452e; }
+html, body { margin: 0; background: #000; overflow: hidden; font-variant-numeric: lining-nums tabular-nums; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage > canvas { position: absolute; inset: 0; display: block; }
+.layer { position: absolute; pointer-events: none; }
+#grade { inset: 0; background: radial-gradient(ellipse 95% 70% at 50% 50%, rgba(0,0,0,0) 60%, rgba(20,10,2,0.36) 100%), linear-gradient(180deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 21%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.42) 100%); }
+#warm { inset: 0; background: rgba(255,200,120,0.08); mix-blend-mode: soft-light; }
+#grain { inset: 0; width: 1080px; height: 1920px; opacity: 0.05; mix-blend-mode: overlay; }
+#flash { inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(235,240,255,0.95), rgba(210,220,255,0.5) 60%, rgba(200,210,255,0.1) 100%); opacity: 0; mix-blend-mode: screen; }
+.sh { text-shadow: 0 2px 16px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.7); }
+.caps { font-family: 'Rubik', sans-serif; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+/* header: small caps over a big date */
+#hdr { left: 0; right: 0; top: 112px; text-align: center; color: var(--cream); opacity: 0; }
+#hdrA { font-size: 24px; color: var(--gold); }
+#hdrB { font: 800 86px/0.98 'Rubik', sans-serif; margin-top: 6px; letter-spacing: 0.01em; }
+/* journey bar: 1998 to 2026 with a walking dot */
+#bar { left: 190px; right: 190px; top: 292px; height: 40px; opacity: 0; }
+#barL, #barR { position: absolute; top: 2px; font: 700 20px 'Rubik', sans-serif; color: var(--cream); letter-spacing: 0.08em; }
+#barL { left: -74px; } #barR { right: -74px; }
+#barTrack { position: absolute; left: 0; right: 0; top: 13px; height: 4px; border-radius: 2px; background: rgba(251,243,224,0.28); }
+#barFill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--orange)); }
+#barTicks .tick { position: absolute; top: -5px; width: 2px; height: 14px; margin-left: -1px; background: rgba(251,243,224,0.5); }
+#barDot { position: absolute; top: 15px; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--orange); border: 4px solid var(--cream); box-sizing: border-box; box-shadow: 0 0 0 6px rgba(240,138,36,0.25), 0 2px 8px rgba(0,0,0,0.4); }
+#barY { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font: 800 22px 'Rubik', sans-serif; color: var(--gold); display: none; }
+/* top-left counter */
+#ctr { left: 56px; top: 372px; color: var(--cream); opacity: 0; width: 520px; isolation: isolate; }
+#ctr::before { content: ''; position: absolute; left: -90px; top: -70px; width: 660px; height: 360px; z-index: -1; background: radial-gradient(ellipse at 35% 50%, rgba(27,19,11,0.5), rgba(27,19,11,0.26) 45%, rgba(27,19,11,0) 72%); }
+#ctrL { font-size: 22px; color: var(--gold); white-space: nowrap; }
+#ctrN { font: 900 118px/0.95 'Rubik', sans-serif; margin: 4px 0 0 -4px; letter-spacing: -0.01em; }
+#ctrN .u { font: 700 44px 'Rubik', sans-serif; margin-left: 12px; color: var(--gold); }
+#ctrS { font: italic 600 32px 'Playfair Display', serif; color: #f2e6cc; margin-top: 4px; }
+#ctrR { height: 5px; width: 320px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--orange)); margin-top: 12px; transform-origin: left; }
+/* title */
+#title { left: 0; right: 0; top: 520px; text-align: center; color: var(--cream); opacity: 0; }
+#tTop { display: inline-block; font: 800 26px 'Rubik', sans-serif; letter-spacing: 0.3em; color: var(--ink); background: var(--gold); padding: 10px 22px 8px 28px; border-radius: 6px; }
+#tA { font: 800 76px/1.0 'Playfair Display', serif; margin-top: 26px; }
+#tB { font: 800 150px/0.95 'Playfair Display', serif; color: var(--gold); margin-top: 0px; }
+#tB span { color: var(--orange); }
+#tC { font: italic 600 40px 'Playfair Display', serif; margin-top: 14px; color: #f6ead2; }
+/* captions */
+#cap { left: 56px; right: 56px; top: 1250px; text-align: center; font: 800 66px/1.12 'Rubik', sans-serif; color: #ffffff; letter-spacing: -0.005em; }
+#cap .w { display: inline-block; margin: 0 0.12em; opacity: 0; transform: translateY(10px); -webkit-text-stroke: 0px; }
+#cap .k { color: var(--gold); }
+/* fact chip */
+#chip { left: 50%; top: 1440px; transform: translateX(-50%); white-space: nowrap; color: var(--ink); opacity: 0; font: 700 34px 'Rubik', sans-serif; background: var(--cream); border-radius: 40px; padding: 14px 30px 14px 22px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 14px; }
+#chip i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--orange); box-shadow: inset 0 0 0 6px var(--gold); }
+/* name card */
+#card { left: 70px; right: 70px; top: 360px; text-align: left; color: var(--cream); opacity: 0; }
+#cardL { font-size: 22px; color: var(--gold); }
+#cardN { font: 900 104px/0.98 'Rubik', sans-serif; margin-top: 8px; letter-spacing: -0.01em; }
+#cardRule { height: 6px; width: 300px; border-radius: 3px; margin: 14px 0 12px; background: linear-gradient(90deg, var(--gold), var(--orange)); transform-origin: left; }
+#cardS { font: italic 600 36px 'Playfair Display', serif; color: #f2e6cc; }
+/* map labels */
+.lbl { position: absolute; left: 0; top: 0; color: var(--cream); opacity: 0; }
+.lbl .tx { position: absolute; width: 420px; text-align: center; transform-origin: 50% 100%; }
+.lbl .cp { font: 800 28px 'Rubik', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }
+.lbl .it { font: italic 600 30px 'Playfair Display', serif; color: #f6ead2; }
+.lbl.gold .cp { color: var(--gold); }
+.lbl .tx span.bg { display: inline-block; padding: 6px 16px; border-radius: 8px; background: rgba(27,19,11,0.55); }
+.pin { position: absolute; left: -1px; width: 3px; background: linear-gradient(180deg, var(--gold), rgba(246,196,69,0.15)); }
+.dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--orange); border: 3px solid var(--cream); box-sizing: border-box; }
+.xx { position: absolute; left: 0; top: 0; width: 86px; height: 86px; opacity: 0; }
+.xx::before, .xx::after { content: ''; position: absolute; left: 50%; top: 50%; width: 92px; height: 14px; margin: -7px 0 0 -46px; border-radius: 7px; background: var(--red); box-shadow: 0 0 0 3px rgba(255,255,255,0.85), 0 3px 10px rgba(0,0,0,0.4); }
+.xx::before { transform: rotate(45deg); } .xx::after { transform: rotate(-45deg); }
+/* '28 years' */
+#big { left: 50%; top: 600px; transform: translateX(-50%); text-align: center; color: var(--cream); opacity: 0; white-space: nowrap; }
+#bigN { font: 900 260px/0.9 'Rubik', sans-serif; color: var(--gold); letter-spacing: -0.02em; }
+#bigT { font: 800 44px 'Rubik', sans-serif; letter-spacing: 0.32em; margin-top: 6px; }
+/* end card */
+#end { left: 0; right: 0; top: 480px; text-align: center; color: var(--cream); opacity: 0; isolation: isolate; }
+#end::before { content: ''; position: absolute; left: -40px; right: -40px; top: -170px; bottom: -160px; z-index: -1; background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(27,19,11,0.84), rgba(27,19,11,0.58) 55%, rgba(27,19,11,0) 100%); }
+#eA { display: inline-block; font: 800 24px 'Rubik', sans-serif; letter-spacing: 0.28em; color: var(--ink); background: var(--gold); padding: 9px 20px 7px 26px; border-radius: 6px; }
+#eB { font: 800 104px/1.0 'Playfair Display', serif; margin-top: 22px; }
+#eB span { color: var(--gold); }
+#eC { font: italic 600 40px/1.35 'Playfair Display', serif; color: #f6ead2; margin-top: 20px; }
+#eD { margin: 26px auto 0; width: 360px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), var(--orange)); }
+</style></head>
+<body><div id="stage">
+<canvas id="prev" class="layer" width="1080" height="1920" style="inset:0;opacity:0"></canvas>
+<div id="warm" class="layer"></div>
+<div id="flash" class="layer"></div>
+<div id="grade" class="layer"></div>
+<canvas id="grain" class="layer" width="270" height="480"></canvas>
+<div id="hdr" class="layer sh"><div id="hdrA" class="caps"></div><div id="hdrB"></div></div>
+<div id="bar" class="layer sh"><div id="barL">1998</div><div id="barR">2026</div><div id="barTrack"><div id="barFill"></div><div id="barTicks"></div></div><div id="barDot"></div><div id="barY"></div></div>
+<div id="ctr" class="layer sh"><div id="ctrL" class="caps"></div><div id="ctrN"></div><div id="ctrS"></div><div id="ctrR"></div></div>
+<div id="title" class="layer sh"><div id="tTop">A TRUE STORY</div><div id="tA">The 28-Year</div><div id="tB">Walk <span>Home</span></div><div id="tC">One man, on foot, around the world</div></div>
+<div id="card" class="layer sh"><div id="cardL" class="caps">Former paratrooper · Hull</div><div id="cardN">Karl<br>Bushby</div><div id="cardRule"></div><div id="cardS">Aged 29 when he set off</div></div>
+<div id="lbls" class="layer" style="inset:0">
+  <div id="mPA" class="lbl gold sh"><div class="dot"></div><div class="pin"></div><div class="tx"><span class="bg"><div class="cp">Punta Arenas</div><div class="it">the start</div></span></div></div>
+  <div id="mHull" class="lbl gold sh"><div class="dot"></div><div class="pin"></div><div class="tx"><span class="bg"><div class="cp">Hull</div><div class="it">home</div></span></div></div>
+  <div id="mRu" class="lbl sh"><div class="tx"><span class="bg"><div class="cp">Russia</div></span></div></div>
+  <div id="mIr" class="lbl sh"><div class="tx"><span class="bg"><div class="cp">Iran</div></span></div></div>
+  <div id="mKz" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">Kazakhstan</div></span></div></div>
+  <div id="mAz" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">Azerbaijan</div></span></div></div>
+  <div id="mSA" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">South America</div></span></div></div>
+  <div id="mNA" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">North America</div></span></div></div>
+  <div id="mAs" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">Asia</div></span></div></div>
+  <div id="mEu" class="lbl gold sh"><div class="tx"><span class="bg"><div class="cp">Europe</div></span></div></div>
+  <div id="xPlane" class="xx"></div><div id="xShort" class="xx"></div><div id="xRu" class="xx"></div><div id="xIr" class="xx"></div>
+</div>
+<div id="big" class="layer sh"><div id="bigN">28</div><div id="bigT">YEARS</div></div>
+<div id="cap" class="layer sh"></div>
+<div id="chip" class="layer"><i></i><span id="chipT"></span></div>
+<div id="black" class="layer" style="inset:0;background:#000;opacity:0"></div>
+<div id="end" class="layer sh"><div id="eA">KARL BUSHBY · 1998–2026</div><div id="eB">The 28-Year<br>Walk <span>Home</span></div><div id="eC">31,000 miles, four continents,<br>and one rule: no rides</div><div id="eD"></div></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./scene.js"></script>
+</body></html>
