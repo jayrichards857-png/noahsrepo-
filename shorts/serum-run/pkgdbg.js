@@ -1,0 +1,11 @@
+const { chromium } = require('playwright'); const serve = require('./serve.js');
+(async () => { const [t, who] = process.argv.slice(2); const srv = await serve(__dirname, 8157);
+  const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await br.newPage({ viewport: { width: 270, height: 480 } }); await p.goto('http://localhost:8157/index.html?ao=0'); await p.waitForFunction('window.ready === true', null, { timeout: 180000 });
+  const r = await p.evaluate(([t, who]) => { window.renderFrame(+t); const D = window.DBG; const V = D.camera.position.constructor; const f = v => v.toArray().map(x => +x.toFixed(3));
+    const P = who.startsWith('T') ? D.TEAMS[+who.slice(1)].M : D.C[who]; P.root.updateMatrixWorld(true); const K = D.PROPS.PKG; K.updateMatrixWorld(true);
+    const out = ['root ' + f(P.root.position) + ' yaw ' + P.root.rotation.y.toFixed(2)];
+    for (let i = 0; i < 2; i++) out.push('sh' + i + ' ' + f(P.arms[i].sh.getWorldPosition(new V())) + ' glove ' + f(P.arms[i].sh.localToWorld(new V(0, -0.54, 0))));
+    out.push('pkg ' + f(K.position) + ' scale ' + f(K.scale) + ' axis ' + f(new V(1, 0, 0).applyQuaternion(K.quaternion)) + ' vis ' + K.visible);
+    return out; }, [t, who]);
+  console.log(r.join('\n')); await br.close(); srv.close(); })();
