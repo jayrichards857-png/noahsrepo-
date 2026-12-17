@@ -83,6 +83,7 @@ What it caught and fixed:
 - a standing mother passing through a chair;
 - people's feet sinking into the boardwalks;
 - two people's arms overlapping in the New York crowd.
+- the blowing ground snow: it was drawn as flat white streaks that cut through the dogs' bodies and legs. It is now thousands of tiny grains blown along the surface, so the snow passes in front of or behind the dogs instead of through them.
 
 What remains, all deliberate and no deeper than about 6 cm:
 - hands gripping things (the parcel, the vial, the syringe, the press camera);

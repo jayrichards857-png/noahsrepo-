@@ -94,12 +94,19 @@ async function init() {
     for (let i = 0; i < n; i++) { const [a, b, cc, d] = snSeed[i]; const x = a * 400 + t * wind.x * (0.8 + 0.4 * d) + Math.sin(t * 1.7 + d * 30) * 0.25, y = b * 400 - t * fall * (0.6 + 0.8 * d) + Math.sin(t * 2.3 + d * 17) * 0.15, z = cc * 400 + t * wind.z * (0.8 + 0.4 * d) + Math.cos(t * 1.3 + d * 20) * 0.25;
       pos.setXYZ(i, c.x + mod(x - c.x, 2 * B) - B, c.y + mod(y - c.y, 1.2 * B) - 0.6 * B, c.z + mod(z - c.z, 2 * B) - B); }
     pos.needsUpdate = true; };
-  // drifting ground snow: low streaks blown along the surface
-  const drift = (t, center, n, wind, op = 0.35, R = 18, seed = 3) => { const wd = wind.clone().normalize(), sp = wind.length(); const rot = Math.atan2(-wd.z, wd.x);
-    for (let i = 0; i < n; i++) { const u = mod(t * sp / (2 * R) * (0.7 + 0.6 * hsh(i, seed)) + hsh(i, seed + 1), 1); const lat = (hsh(i, seed + 2) - 0.5) * 2 * R;
-      const p = center.clone().addScaledVector(wd, (u - 0.5) * 2 * R).add(V(-wd.z * lat, 0, wd.x * lat)); p.y = GH(p.x, p.z) + 0.15 + hsh(i, seed + 3) * 0.5;
-      spr(2, p, 1.4 + hsh(i, seed + 4) * 1.8, 0.16 + hsh(i, seed + 5) * 0.14, '#f4f8ff', 0.6 * op * Math.sin(Math.PI * u), 0); }
-  };
+  // drifting ground snow (spindrift): thousands of tiny grains blown low along the surface. They are points, not flat
+  // streaks, so a grain is simply in front of or behind a dog's leg: nothing slices through anything.
+  const SDN = 6000, SDR = rng(91), sdSeed = Array.from({ length: SDN }, () => [SDR(), SDR(), SDR(), SDR(), SDR()]);
+  const sdGeo = new THREE.BufferGeometry(); sdGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SDN * 3), 3));
+  const sdMat = new THREE.PointsMaterial({ map: softTex(0.35), size: 0.03, sizeAttenuation: true, transparent: true, depthWrite: false, color: '#f4f8ff', opacity: 0.6 });
+  const SPIN = new THREE.Points(sdGeo, sdMat); SPIN.frustumCulled = false; SPIN.userData.noAO = true; SPIN.visible = false; scene.add(SPIN);
+  const drift = (t, center, n, wind, op = 0.35, R = 18, seed = 3) => { const wd = wind.clone().normalize(), sp = wind.length(), m = Math.min(SDN, n * 200);
+    SPIN.visible = true; sdMat.opacity = Math.min(0.85, op * 1.6); sdGeo.setDrawRange(0, m); const pos = sdGeo.attributes.position;
+    for (let i = 0; i < m; i++) { const [a, b, c, d, e] = sdSeed[(i + seed * 997) % SDN]; const u = mod(t * sp / (2 * R) * (0.7 + 0.6 * a) + b, 1), lat = (c - 0.5) * 2 * R;
+      const p = center.clone().addScaledVector(wd, (u - 0.5) * 2 * R).add(V(-wd.z * lat, 0, wd.x * lat));
+      const y = GH(p.x, p.z) + 0.02 + d * d * 0.55 + Math.sin(t * 6 + e * 40) * 0.03 * d;      // most of it hugs the snow
+      pos.setXYZ(i, p.x, y, p.z); }
+    pos.needsUpdate = true; };
   const LIGHTS = Array.from({ length: 6 }, () => { const l = new THREE.PointLight('#ffb466', 0, 12, 1.6); scene.add(l); return l; });
   // harness lines: a pool of thin boxes stretched between two points
   const ropeM = mat('#2a2420', { rough: 0.8 }), ROPES = Array.from({ length: 140 }, () => { const m = mesh(box(1, 1, 1), ropeM, { cast: false }); m.visible = false; m.userData.noClip = true; scene.add(m); return m; }); let ri = 0;
@@ -202,7 +209,7 @@ async function init() {
   const hideAll = () => {
     for (const s of [...ADD, ...NRM, ...STK]) s.visible = false; ai = ni = sti = 0; ri = 0; ROPES.forEach(r => r.visible = false);
     LIGHTS.forEach(l => { l.intensity = 0; l.distance = 12; l.decay = 1.6; }); SNOW.visible = false;
-    for (const o of [PKG, SYR, VIAL, PCAM]) o.visible = false; PKG.scale.set(1, 1, 1); hideTeams();
+    for (const o of [PKG, SYR, VIAL, PCAM]) o.visible = false; PKG.scale.set(1, 1, 1); SPIN.visible = false; hideTeams();
     const U = S.nome.userData; U.glass.emissiveIntensity = 0; U.lampM.emissiveIntensity = 0;
     const M = S.map.userData; M.route.geometry.setDrawRange(0, 0); M.relays.forEach(r => r.visible = false); M.train.visible = true; M.route.visible = true;
     S.trail.userData.trees.visible = true; S.ward.userData.blanket.position.set(BED.x, 0.6, BED.z + 0.35); S.ward.userData.blanket.scale.set(1, 1, 1);
