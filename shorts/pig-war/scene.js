@@ -209,10 +209,17 @@ async function init() {
     // ---- 4. "Angry, he shot it": the rifle comes up, a puff of smoke, birds burst from the firs (the pig is not shown) ----
     ['shot', 9.45, 11.1, t => {
       useSet('island'); look(L.MORN, { focus: V(-3, 0, 1), size: 14 });
-      const P = C.cutlar; place(P, cutlarHome.clone().setY(GH(cutlarHome.x, cutlarHome.z)), faceYaw(cutlarHome, PIGP)); const yaw = P.root.rotation.y;
       const up = easeInOut(range(t, 9.6, 10.1)), kick = t > 10.26 ? Math.exp(-(t - 10.26) * 9) : 0;
-      P.body.rotation.x = -0.05 * up - 0.06 * kick; P.body.rotation.y = 0.25 * up;
-      const g0 = body(P, -0.14, 0.92, 0.32).lerp(body(P, -0.2, 1.42, 0.42), up), g1 = body(P, 0.2, 1.18, 0.4).lerp(body(P, -0.05, 1.5, 0.95), up);
+      // a rifleman's stance: as the rifle comes up he turns side-on, left shoulder toward the pig, and twists back into the aim
+      const P = C.cutlar, yaw = faceYaw(cutlarHome, PIGP); place(P, cutlarHome.clone().setY(GH(cutlarHome.x, cutlarHome.z)), yaw - 1.25 * up);
+      P.body.rotation.x = -0.05 * up - 0.06 * kick; P.body.rotation.y = 0.2 * up; P.root.updateMatrixWorld(true);
+      // the aim line starts at his right shoulder pocket, a little up and in (where the butt sits), and runs straight to the pig;
+      // each straight arm (0.54 m to the glove) meets the line ahead of its shoulder: the right hand at the wrist of the stock,
+      // the left hand further out under the fore-end
+      const S0 = P.arms[0].sh.getWorldPosition(V(0, 0, 0)), S1 = P.arms[1].sh.getWorldPosition(V(0, 0, 0));
+      const Q = S0.clone().lerp(S1, 0.15).add(V(0, 0.07, 0)), d = PIGP.clone().setY(GH(PIGP.x, PIGP.z) + 0.3).sub(Q).normalize();
+      const onLine = (S, far) => { const w = Q.clone().sub(S), b = w.dot(d), disc = b * b - (w.lengthSq() - 0.54 * 0.54), r = Math.sqrt(Math.max(0, disc)); return Q.clone().addScaledVector(d, far ? -b + r : -b - r); };
+      const g0 = body(P, -0.14, 0.92, 0.32).lerp(onLine(S0, true), up), g1 = body(P, 0.2, 1.18, 0.4).lerp(onLine(S1, true), up);
       const { muzzle, ax } = holdGun(P, RIFLE, g0, g1, 0.25); lookAt(P, PIGP.clone().setY(0.4), 1); brows(P, 0, 1); frown(P);
       if (t > 10.26) { const k = range(t, 10.26, 11.1); for (let i = 0; i < 9; i++) { const u = (i + 1) / 9; const p = muzzle.clone().addScaledVector(ax, 0.2 + u * 1.4 * (0.3 + k)).add(V(0, k * 0.5 * u + 0.05, 0)); const sz = (0.25 + u * 0.6) * (0.5 + k * 1.4); spr(false, p, sz, sz, '#eeeae2', 0.75 * (1 - k * 0.7) * (1 - u * 0.4), i); }
         const fk = Math.exp(-(t - 10.26) * 30); if (fk > 0.02) spr(true, muzzle.clone().addScaledVector(ax, 0.1), 0.7 * fk + 0.2, 0.7 * fk + 0.2, '#ffd890', fk); }
@@ -220,8 +227,8 @@ async function init() {
       const rt = latOf(yaw).negate(), fw = fwdOf(yaw), src = cutlarHome.clone().addScaledVector(rt, -14).addScaledVector(fw, -2);
       if (t > 10.32) { const R = rng(4); for (let i = 0; i < 16; i++) { const u = t - 10.32 - R() * 0.12; const a = R() * Math.PI * 2, sp = 2.5 + R() * 2.5; if (u < 0) continue;
         const p = V(src.x + Math.cos(a) * (1 + sp * u), 4 + R() * 3 + u * (3 + R() * 2), src.z + Math.sin(a) * (1 + sp * u)); bird(p, Math.atan2(Math.cos(a), Math.sin(a)), t * 28 + i, 1.4); } }
-      const c0 = cutlarHome.clone().addScaledVector(fw, 4.6).addScaledVector(rt, 1.9).setY(1.5), c1 = cutlarHome.clone().addScaledVector(fw, 4.1).addScaledVector(rt, 1.7).setY(1.5), tg = cutlarHome.clone().addScaledVector(fw, 0.3).setY(1.3);
-      path([[9.45, c0.toArray(), tg.toArray(), 36], [11.1, c1.toArray(), tg.toArray(), 34]], t);
+      const c0 = cutlarHome.clone().addScaledVector(fw, 2.0).addScaledVector(rt, 6.4).setY(1.5), c1 = cutlarHome.clone().addScaledVector(fw, 1.9).addScaledVector(rt, 5.9).setY(1.45), tg = cutlarHome.clone().addScaledVector(fw, 0.8).setY(1.1);
+      path([[9.45, c0.toArray(), tg.toArray(), 40], [11.1, c1.toArray(), tg.toArray(), 40]], t);
     }],
     // ---- 5. the pig belonged to the Hudson's Bay Company: the company's sign, its farm, its flag; its manager sets off ----
     ['hbc', 11.1, 13.0, t => {
