@@ -19,7 +19,7 @@ The narration:
 | 0–4.95 | Through the thief's eyes: two white sleeves lift her off four pegs, a quick look round the empty Salon Carré, then the bare patch of wall. Title. |
 | 4.95–6.3 | Tuesday. The painter Louis Béroud, a guard and a girl in a boater face the gap. Counter: 1 day missing. |
 | 6.3–8.4 | The day before: he slides the panel out of its frame on a service stairway. |
-| 8.4–10.95 | He walks out with a wrapped parcel and the camera climbs over the quay to the Seine and the Eiffel Tower. |
+| 8.4–10.95 | He walks out with a wrapped parcel and the camera climbs over the crowded quay, with the Seine, its bridges and the city running back into the haze. |
 | 10.95–12.7 | **The narrator** beside the empty place, with a press photographer at work. |
 | 12.7–15.5 | The locked stair door, a plumber with a key, and the first look at the thief's face. |
 | 15.5–17.4 | A police card with two photographs. (chip: Italian, 29 years old at the time) |
@@ -66,6 +66,7 @@ Illustrated or invented, not copies of the real thing:
 - **The police card** is made from the 3D character. It is not his real file or photograph.
 - **The newspapers** (*Le Courrier de Paris*, *La Gazette du Soir*, *The Morning Ledger*) and the advertisements are invented.
 - **The homecoming photograph** is made from this video. The scene follows a real press photo of 4 January 1914, taken at the door marked "Administration".
+- **The view of Paris from the quay** uses real landmarks (the Pont des Arts, stone bridges, the Tuileries trees, the Eiffel Tower, the Grand Palais, the Arc de Triomphe), but they are simplified and pulled closer together so they fit one picture.
 - **The floor plan and train route** are simplified, and his exact way through the building is an illustration.
 - **The rain at the arrest**, the lodging, the workshop and Geri's shop are typical of the period, not surveys of real places.
 - **The check with the magnifying glass** is shown in the hotel. Poggi's inspection at the Uffizi was photographed at the time.

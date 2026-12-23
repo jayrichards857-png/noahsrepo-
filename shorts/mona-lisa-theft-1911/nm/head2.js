@@ -5,7 +5,7 @@ import { rest, arm, talk, blink, brows, walk, resetLegs, groundSnap, sit, crouch
 import { make, fig, LOOKS } from './cast.js';
 import { fitFlaps } from './blocky.js';
 import { buildSets, S, SETS, SAL, MONA, HT, RM, NW, QY, kioskAt, morrisAt, planXZ, mapXZ, RAIL } from './sets.js';
-import { M, F, TX, TM, TC, ART, hsh, tex, bake, cy, gilt, artMat, trunk, handset, camera3, makeTextures } from './kit.js';
+import { B3, M, F, TX, TM, TC, ART, hsh, tex, bake, cy, gilt, artMat, trunk, handset, camera3, makeTextures } from './kit.js';
 import { makeGrowler, makeOmnibus, makeTaxi } from './vehicles.js';
 import { initOverlay, updateOverlay, setCaptions, overlayEvents, PRINT } from './overlay.js';
 
