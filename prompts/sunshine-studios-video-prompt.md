@@ -31,6 +31,7 @@ ART STYLE AND CHARACTERS
   - simple painted-on faces
   - slightly geometric hairstyles
 - They should look like polished Roblox figures, not realistic humans. Use clean geometry, subtly softened edges, careful proportions and simple textures.
+- Hands are always blocky: one solid rounded block per hand, with no separate fingers. This goes for every character and for first-person (POV) shots, where a chunky cuff and sleeve in the character's outfit frame the hand. Reference: the `POVR`/`POVL` hands in `shorts/christmas-ban-1647/scene.js`.
 - Keep each character's appearance, hairstyle, skin tone, clothing and proportions identical in every scene.
 - Give background characters individual looks: varied clothing, hair, skin tones, ages and body language. Never reduce anyone to a stereotype. Humour comes from situations and dialogue, never from anyone's race, appearance or identity.
 - Use the chosen narrator character as a recognizable on-screen guide when it suits the moment, with lip-sync to the voiceover. The narrator can react, point and walk through the scene.
