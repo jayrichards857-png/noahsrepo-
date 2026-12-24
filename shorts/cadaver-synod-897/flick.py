@@ -3,7 +3,7 @@
 import numpy as np, sys, os
 from PIL import Image
 from multiprocessing import Pool
-SKIP = [1.95, 3.64, 5.4, 8.44, 10.34, 11.3, 12.2, 14.26, 17.0, 18.16, 19.42, 20.76, 22.62, 24.36, 25.98, 26.86, 27.56, 29.42, 31.06, 32.42, 34.0, 35.02, 37.6, 40.36]
+SKIP = [1.95, 3.64, 5.4, 8.44, 10.34, 11.3, 12.2, 14.26, 17.0, 18.16, 19.42, 20.76, 22.62, 24.36, 25.98, 26.86, 27.56, 29.42, 31.06, 32.42, 34.0, 35.02, 36.42, 37.6, 40.36]
 def load(i):
     a = np.asarray(Image.open(f'frames/{i:05d}.jpg').convert('L').resize((270, 480), Image.BOX), np.float32); return a.reshape(240, 2, 135, 2).mean((1, 3))
 def run(r):

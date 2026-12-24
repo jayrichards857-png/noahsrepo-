@@ -1,4 +1,4 @@
-  const SOUR = ['anger', 'riot', 'alarm', 'seized', 'cell', 'hook', 'guilty', 'order', 'dead', 'tomb', 'carry', 'robes', 'strip', 'face'];
+  const SOUR = ['anger', 'riot', 'turned', 'seized', 'cell', 'hook', 'guilty', 'order', 'dead', 'tomb', 'carry', 'robes', 'strip', 'face'];
   const smile = P => { P.smile.visible = true; P.open.visible = false; P.smile.scale.set(0.95, 0.6, 0.6); P.smile.rotation.z = Math.PI; };
   const SM0 = CAST.map(P => [P.smile.position.y, P.smile.rotation.z]);
   const applyShot = (sh, t) => {
@@ -10,7 +10,7 @@
     sky.position.copy(camera.position); skyMat.uniforms.ctime.value = t;
   };
   // dissolves (seconds) into each shot; the rest are straight cuts on the action
-  const DISS = { year: 0.3, order: 0.35, tomb: 0.35, map: 0.2, carry: 0.2, nar1: 0.3, robes: 0.3, throne: 0.2, anger: 0.3, alarm: 0.3, cell: 0.15, nar2: 0.35, nar3: 0.3, end: 0.5 };
+  const DISS = { year: 0.3, order: 0.35, tomb: 0.35, map: 0.2, carry: 0.2, nar1: 0.3, robes: 0.3, throne: 0.2, anger: 0.3, book: 0.2, cell: 0.15, nar2: 0.35, nar3: 0.3, end: 0.5 };
   window.renderFrame = tIn => {
     const t = Math.min(tIn, DURATION - 1 / FPS);
     const i = SHOTS.findIndex(s => t >= s[1] && t < s[2]), sh = SHOTS[Math.max(0, i)], dz = DISS[sh[0]] || 0;

@@ -1,7 +1,7 @@
 // "They Put a Dead Pope on Trial" (the Cadaver Synod, Rome, 897): a vertical low-poly documentary Short.
 // Every frame is a pure function of time. Only the narrator's mouth follows the narration; nobody else opens their mouth.
 import { THREE, clamp, lerp, range, ease, easeOut, easeInOut, rng, V, mesh, box, cyl, ico, at, rbox, mat, createRenderer } from './engine.js';
-import { rest, arm, talk, blink, brows, walk, resetLegs, groundSnap, sit, crouch, neutral, frown, HIP_H, seatRobe, fitFlaps } from './blocky.js';
+import { rest, arm, talk, blink, brows, walk, resetLegs, groundSnap, sit, crouch, neutral, frown, HIP_H, seatRobe, fitFlaps, squareRim, rimK } from './blocky.js';
 import { make, fig, LOOKS } from './cast.js';
 import { buildSets, S, SETS } from './sets.js';
 import { M, F, TX, TM, hsh, tex, bake } from './kit.js';

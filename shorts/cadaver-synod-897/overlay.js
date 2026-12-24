@@ -10,8 +10,8 @@ const win = (t, a, b, fi = 0.35, fo = 0.35) => ease(range(t, a, a + fi)) * (1 - 
 
 // ---- schedules ----
 export const TITLE = [0.1, 1.95];
-const HEADER = [[3.7, 5.38, 'Rome', '897'], [5.46, 8.42, 'The Lateran', 'January 897'], [27.62, 31.04, 'Rome', '897'], [31.1, 33.98, 'Months later', 'Summer 897'], [35.1, 37.56, 'The Lateran', '897']];
-const HDR_ON = [[3.8, 5.36], [5.55, 8.38], [27.7, 31.02], [31.2, 33.96], [35.2, 37.54]];
+const HEADER = [[3.7, 5.38, 'Rome', '897'], [5.46, 8.42, 'The Lateran', 'January 897'], [27.62, 31.04, 'Rome', '897'], [31.1, 33.98, 'Months later', 'Summer 897'], [35.1, 36.44, 'The Lateran', '897']];
+const HDR_ON = [[3.8, 5.36], [5.55, 8.38], [27.7, 31.02], [31.2, 33.96], [35.2, 36.42]];
 // counter: [t0, t1, label, from, to, count t0, count t1, unit, sub]
 const COUNTERS = [[2.02, 3.66, 'Dead for', 0, 9, Array.from({ length: 9 }, (_, i) => 2.12 + i * 0.075), 0, 'months', 'the accused, Pope Formosus'], [20.86, 24.34, 'He answered', 0, 0, 21, 22, 'questions', 'a deacon had to reply for him']];
 const CHIPS = [
@@ -24,7 +24,7 @@ const CHIPS = [
   [27.8, 29.4, 'His body was thrown into the Tiber'],
   [29.55, 31.0, 'The people of Rome rose up'],
   [34.08, 34.99, 'He never got out alive'],
-  [35.75, 37.55, 'In Latin: Synodus Horrenda'],
+  [36.62, 37.55, 'Synodus Horrenda: “the horrible synod”'],
   [37.8, 40.3, 'No pope has used the name Formosus since'],
 ];
 const MAPS = [['mPet', 'pet', 10.42, 11.0, 1, 46], ['mLat', 'lat', 10.86, 11.0, -1, 46]];

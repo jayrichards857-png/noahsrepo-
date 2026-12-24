@@ -296,6 +296,8 @@ export function makeBlocky(o = {}) {
   const open = at(new THREE.Group(), 0, 0.128, FZ + 0.001, head);
   at(mesh(rbox(0.1, 0.06, 0.016, 0.02), M.mouth, { cast: false }), 0, 0, 0, open);
   at(mesh(rbox(0.074, 0.014, 0.012, 0.005), M.white, { cast: false }), 0, 0.019, 0.004, open);
+  if (hair === 'curly') { open.clear(); const D = new THREE.Shape(); D.moveTo(-0.062, 0.03); D.quadraticCurveTo(0, 0.018, 0.062, 0.03); D.quadraticCurveTo(0.056, -0.038, 0, -0.04); D.quadraticCurveTo(-0.056, -0.038, -0.062, 0.03); at(mesh(new THREE.ExtrudeGeometry(D, { depth: 0.008, bevelEnabled: false, curveSegments: 8 }), sm('#2a1010', 0.7), { cast: false }), 0, 0, 0, open);
+    const T = new THREE.Shape(); T.moveTo(-0.053, 0.0255); T.quadraticCurveTo(0, 0.0145, 0.053, 0.0255); T.lineTo(0.046, 0.009); T.quadraticCurveTo(0, -0.001, -0.046, 0.009); T.closePath(); at(mesh(new THREE.ExtrudeGeometry(T, { depth: 0.004, bevelEnabled: false, curveSegments: 6 }), M.white, { cast: false }), 0, 0, 0.0075, open); const tg = at(mesh(new THREE.SphereGeometry(0.028, 12, 8), sm('#c8443a', 0.6), { cast: false }), 0, -0.026, 0.0075, open); tg.scale.set(1, 0.42, 0.16); }
   P.smile = smile; P.open = open;
   if (o.skull) { // Formosus, nine months dead: a dry skull, empty sockets, a row of teeth. Nothing gory.
     [...P.eyes, ...P.brows].forEach(g => g.children.forEach(c => { c.visible = false; })); smile.children.length; P.bone = true; const dk = sm('#1b1410', 0.95), sd2 = sm(shade(skin, -0.1), 0.8), th = sm('#efe6cc', 0.5);
@@ -378,32 +380,25 @@ export function makeBlocky(o = {}) {
     for (const sd of [-1, 1]) { at(mesh(rbox(0.12, 0.075, 0.035, 0.015), lm, { cast: false }), 0.085 * sd, 0, gz, gog); at(mesh(rbox(0.025, 0.03, 0.4, 0.008), st, { cast: false }), gw * sd, 0, 0.0, gog); }
     at(mesh(rbox(0.05, 0.025, 0.03, 0.008), st, { cast: false }), 0, 0, gz, gog);
   }
-  if (hair === 'curly') {
-    const geos = [], base = new THREE.BoxGeometry(1, 1, 1);
-    const R2 = rng(seed + 9);
-    const pts = [];
-    for (let i = 0; i < 520 && pts.length < 120; i++) {
-      // pick a point on the upper head surface: top, sides and back above the ears, hairline above the brows
-      const face = R2();
-      let x, y, z;
-      if (face < 0.34) { x = (R2() - 0.5) * 0.46; z = (R2() - 0.5) * 0.42; y = 0.45; }
-      else if (face < 0.56) { x = (R2() < 0.5 ? -1 : 1) * 0.225; z = (R2() - 0.5) * 0.42; y = 0.26 + R2() * 0.2; if (z > 0.1 && y < 0.36) continue; }
-      else if (face < 0.8) { z = -0.205; x = (R2() - 0.5) * 0.46; y = 0.14 + R2() * 0.32; }
-      else { z = 0.205; x = (R2() - 0.5) * 0.46; y = 0.4 + R2() * 0.06; }
-      if (pts.some(p => Math.hypot(p[0] - x, p[1] - y, p[2] - z) < 0.06)) continue;
-      pts.push([x, y, z]);
+  if (hair === 'curly') { // springy corkscrew curls: each one leaves the scalp, drops with gravity and hooks back up at the tip
+    const geos = [], R2 = rng(seed + 9), pts = [], push = (x, y, z, n, k) => { if (pts.some(p => Math.hypot(p.x - x, p.y - y, p.z - z) < k)) return; pts.push({ x, y, z, n }); };
+    const TOP = 0.44, HX = 0.215, HZ = 0.195;
+    for (let i = 0; i < 7; i++) { const x = -0.186 + i * 0.062 + (R2() - 0.5) * 0.014; pts.push({ x, y: 0.452, z: HZ, n: V(x * 0.7, 0.1, 1).normalize() }); } for (let i = 0; i < 6; i++) { const x = -0.155 + i * 0.062 + (R2() - 0.5) * 0.012; pts.push({ x, y: 0.488, z: HZ - 0.014, n: V(x * 0.9, 0.35, 1).normalize() }); }   // the fringe first, two rows
+    for (let i = 0; i < 900; i++) { const x = (R2() * 2 - 1) * HX, z = (R2() * 2 - 1) * HZ; push(x, TOP, z, V(x * 1.7, 0.5, z * 1.7).normalize(), 0.056); }
+    for (let i = 0; i < 900; i++) { const a = R2() * 6.283, q = Math.sqrt(R2()), x = Math.cos(a) * q * 0.19, z = Math.sin(a) * q * 0.17; push(x, 0.505 - 0.05 * q * q, z, V(x * 2.4, 0.4, z * 2.4).normalize(), 0.053); }   // piled up on top
+    for (let i = 0; i < 400; i++) { const a = R2() * 6.283, q = Math.sqrt(R2()), x = Math.cos(a) * q * 0.12, z = Math.sin(a) * q * 0.11; push(x, 0.555 - 0.03 * q * q, z, V(x * 2, 0.5, z * 2).normalize(), 0.052); }                                   // crown
+    for (let i = 0; i < 700; i++) { const sd = R2() < 0.5 ? -1 : 1, y = 0.2 + R2() * 0.22, z = -HZ + R2() * (2 * HZ); if (z > 0.1 && y < 0.36) continue; if (z > 0.02 && y < 0.27) continue; push(sd * HX, y, z, V(sd, 0.12, z).normalize(), 0.062); }   // sides, clear of the face
+    for (let i = 0; i < 700; i++) { const x = (R2() * 2 - 1) * HX, y = 0.12 + R2() * 0.3; push(x, y, -HZ, V(x, 0.1, -1).normalize(), 0.066); }                                       // back
+    for (const { x, y, z, n } of pts) {
+      const fringe = z === HZ && y === 0.452, top = y >= TOP, side = V(0, 1, 0).cross(n); if (side.lengthSq() < 0.01) side.set(1, 0, 0); side.normalize(); if (R2() < 0.5) side.negate();
+      const dn = V(0, -1, 0).addScaledVector(n, n.y); if (dn.lengthSq() < 0.02) dn.copy(n).setY(0); dn.normalize(); const r = 0.024 + 0.008 * R2(), L = fringe ? 0.004 + 0.016 * R2() : top ? 0.012 : 0.02 + 0.015 * R2(), P0 = V(x, y, z).addScaledVector(n, -0.02), C = [];
+      const lift = fringe ? 0.024 : top ? 0.052 + 0.03 * R2() : 0.036 + 0.012 * R2(); C.push(P0.clone(), P0.clone().addScaledVector(n, lift * 0.75)); const c0 = P0.clone().addScaledVector(n, lift).addScaledVector(dn, L), tw = 0.35 + 0.4 * R2(), ax = dn.clone().multiplyScalar(1), ay = n.clone().multiplyScalar(1 - tw).addScaledVector(side, tw).normalize();
+      const sweep = (fringe ? 3.6 : 4.4) + 0.6 * R2(); for (let k = 0; k <= 6; k++) { const a = -2.2 + sweep * k / 6; C.push(c0.clone().addScaledVector(ax, r * (1 + Math.sin(a) * 1.0)).addScaledVector(ay, r * Math.cos(a) * 0.95)); }
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(C), 11, 0.0205 + 0.003 * R2(), 6, false); geos.push(g); const tip = new THREE.IcosahedronGeometry(0.0225, 0); tip.translate(C[C.length - 1].x, C[C.length - 1].y, C[C.length - 1].z); geos.push(tip);
     }
-    for (const [x, y, z] of pts) {
-      const sz = 0.085 + R2() * 0.045, g = base.clone();
-      const out = V(x, y - 0.235, z).normalize().multiplyScalar(0.03);
-      g.scale(sz, sz, sz); g.rotateX(R2() * 1.2); g.rotateY(R2() * 1.2); g.rotateZ(R2() * 1.2);
-      g.translate(x + out.x, y + 0.02 + Math.max(0, out.y), z + out.z);
-      geos.push(g);
-    }
-    const hm = mesh(mergeGeometries(geos), mat(hairColor, { rough: 0.85, flat: true })); head.add(hm);
-    // a solid cap under the curls so no skin shows through the gaps
-    at(mesh(rbox(0.455, 0.1, 0.415, 0.05), M.hair), 0, 0.42, -0.003, head);
-    at(mesh(rbox(0.455, 0.25, 0.08, 0.04), M.hair), 0, 0.33, -0.17, head);
+    const hm = mesh(mergeGeometries(geos.map(g => { const q = g.index ? g.toNonIndexed() : g; return q; })), mat(hairColor, { rough: 0.7, flat: true })); hm.name = 'curls'; head.add(hm);
+    // a solid cap under the curls so no skin shows through the gaps, and ears
+    const cap = sm(shade(hairColor, -0.08), 0.9); at(mesh(rbox(0.452, 0.09, 0.412, 0.04), cap), 0, 0.42, -0.003, head); { const dm = at(mesh(new THREE.SphereGeometry(0.2, 14, 8, 0, 6.283, 0, 1.571), cap), 0, 0.455, -0.003, head); dm.scale.set(1, 0.48, 0.92); } at(mesh(rbox(0.452, 0.3, 0.08, 0.035), cap), 0, 0.3, -0.17, head); for (const q of [-1, 1]) { at(mesh(rbox(0.03, 0.2, 0.24, 0.012), cap), 0.217 * q, 0.345, -0.075, head); at(mesh(rbox(0.045, 0.085, 0.075, 0.018), M.skin), 0.232 * q, 0.185, 0.0, head); }
   } else if (hair === 'short' || hair === 'side' || hair === 'grey') {
     at(mesh(rbox(0.458, HB ? 0.08 : 0.09, 0.418, HB ? 0.039 : 0.045), M.hair), 0, HB ? 0.415 : 0.42, -0.002, head);
     at(mesh(rbox(0.458, 0.24, 0.07, 0.035), M.hair), 0, 0.32, -0.178, head);
@@ -467,6 +462,7 @@ export function makeBlocky(o = {}) {
     at(mesh(rbox(0.458, 0.12, 0.04, 0.015), M.hair), 0, 0.29, -0.198, head);
   }
   if (hair === 'tonsure') { // a clerk's shaven crown with a ring of hair
+    at(mesh(rbox(0.33, 0.05, 0.29, 0.022), sm(shade(skin, -0.03), 0.9)), 0, 0.447, 0, head);
     for (const s of [-1, 1]) at(mesh(rbox(0.036, 0.19, 0.34, 0.015), M.hair), 0.225 * s, 0.335, -0.03, head); at(mesh(rbox(0.468, 0.23, 0.05, 0.02), M.hair), 0, 0.315, -0.198, head); at(mesh(rbox(0.468, 0.075, 0.05, 0.02), M.hair), 0, 0.402, 0.186, head); for (const s of [-1, 1]) at(mesh(rbox(0.07, 0.06, 0.38, 0.022), M.hair), 0.19 * s, 0.43, 0, head); for (const q of [-1, 1]) at(mesh(rbox(0.4, 0.05, 0.075, 0.02), M.hair), 0, 0.436, 0.17 * q, head); }
   if (o.palla) { // a woman's veil over the hair and shoulders
     const vm = sm(o.palla, 0.94), vd = sm(o.pallb || shade(o.palla, -0.07), 0.94); at(mesh(rbox(0.5, 0.11, 0.45, 0.05), vm), 0, 0.445, -0.01, head); at(mesh(rbox(0.5, 0.52, 0.075, 0.035), vm), 0, 0.2, -0.212, head); for (const q of [-1, 1]) at(mesh(rbox(0.045, 0.44, 0.37, 0.02), vm), 0.24 * q, 0.235, -0.045, head); at(mesh(rbox(0.505, 0.035, 0.03, 0.012), vd, { cast: false }), 0, 0.41, 0.207, head); at(mesh(rbox(0.52, 0.12, 0.38, 0.05), vm), 0, 0.615, -0.01, body); at(mesh(rbox(0.5, 0.3, 0.045, 0.02), vm), 0, 0.5, -0.185, body); }
@@ -506,9 +502,9 @@ export function makeBlocky(o = {}) {
     const hatG = at(new THREE.Group(), 0, HB ? 0.472 : 0.41, 0, head); P.hat = hatG;
     const hm = sm(hatColor, 0.9);
     if (hat === 'phryg') { // the pope's tall white cap of the time, long before the triple crown: a soft cone with a gold band
-      const w = sm(hatColor, 0.85), au = sm(bandColor, 0.35, { metal: 0.55 }); const c1 = at(mesh(new THREE.LatheGeometry([[0.264, 0], [0.262, 0.07], [0.25, 0.15], [0.226, 0.23], [0.188, 0.3], [0.13, 0.355], [0.062, 0.385], [0.0001, 0.392]].map(q => new THREE.Vector2(...q)), 22), w), 0, 0, 0, hatG); c1.scale.z = 0.92; const b = at(mesh(new THREE.CylinderGeometry(0.266, 0.268, 0.055, 20), au, { cast: false }), 0, 0.03, 0, hatG); b.scale.z = 0.92; const st = at(mesh(rbox(0.045, 0.2, 0.02, 0.008), au, { cast: false }), 0, 0.142, 0.228, hatG); st.rotation.x = -0.2; for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.33; at(mesh(new THREE.SphereGeometry(0.016, 8, 6), sm(i % 2 ? '#8a1e2a' : '#2f5e7a', 0.25), { cast: false }), Math.sin(a) * 0.268, 0.03, Math.cos(a) * 0.268 * 0.92, hatG); } if (o.lappets) for (const q of [-1, 1]) at(mesh(rbox(0.06, 0.34, 0.016, 0.006), w, { cast: false }), 0.08 * q, -0.15, -0.262, hatG);
+      const w = sm(hatColor, 0.85), au = sm(bandColor, 0.35, { metal: 0.55 }); const c1 = at(mesh(squareRim(new THREE.LatheGeometry([[0.264, 0], [0.262, 0.07], [0.25, 0.15], [0.226, 0.23], [0.188, 0.3], [0.13, 0.355], [0.062, 0.385], [0.0001, 0.392]].map(q => new THREE.Vector2(...q)), 40), 0.05, 0.3), w), 0, 0, 0, hatG); c1.scale.z = 0.92; const b = at(mesh(squareRim(new THREE.CylinderGeometry(0.268, 0.27, 0.055, 40), 1, 2), au, { cast: false }), 0, 0.03, 0, hatG); b.scale.z = 0.92; const st = at(mesh(rbox(0.045, 0.2, 0.02, 0.008), au, { cast: false }), 0, 0.142, 0.228, hatG); st.rotation.x = -0.2; for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.33; at(mesh(new THREE.SphereGeometry(0.016, 8, 6), sm(i % 2 ? '#8a1e2a' : '#2f5e7a', 0.25), { cast: false }), Math.sin(a) * 0.27 * rimK(a), 0.03, Math.cos(a) * 0.27 * 0.92 * rimK(a), hatG); } if (o.lappets) for (const q of [-1, 1]) at(mesh(rbox(0.06, 0.34, 0.016, 0.006), w, { cast: false }), 0.08 * q, -0.15, -0.262, hatG);
     } else if (hat === 'spangen') { // a riveted iron helmet of plates and bands
-      const ir = sm('#8a8f94', 0.4, { metal: 0.65 }), bz = sm('#a8843c', 0.4, { metal: 0.6 }); const c = at(mesh(new THREE.ConeGeometry(0.275, 0.33, 16, 3), ir), 0, 0.17, -0.002, hatG); c.scale.z = 0.94; const p = c.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 0.33 + 0.5, r2 = Math.hypot(p.getX(i), p.getZ(i)); if (r2 > 1e-4) { const k = 0.275 * Math.sqrt(Math.max(0, 1 - y * y * 0.98)) / r2; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } } c.geometry.computeVertexNormals(); const b = at(mesh(new THREE.CylinderGeometry(0.284, 0.286, 0.06, 18), bz), 0, 0.02, -0.002, hatG); b.scale.z = 0.94; for (let i = 0; i < 4; i++) { const g = at(new THREE.Group(), 0, 0, 0, hatG); g.rotation.y = i * Math.PI / 2; const q = at(mesh(new THREE.TorusGeometry(0.276, 0.018, 5, 12, Math.PI / 2), bz, { cast: false }), 0, 0.012, 0, g); q.scale.set(1, 1.16, 1.4); } at(mesh(new THREE.SphereGeometry(0.028, 8, 6), bz), 0, 0.335, 0, hatG); at(mesh(rbox(0.05, 0.11, 0.022, 0.008), bz, { cast: false }), 0, -0.035, 0.262, hatG); for (const q of [-1, 1]) at(mesh(rbox(0.03, 0.2, 0.15, 0.012), ir), 0.247 * q, -0.1, 0.02, hatG);
+      const ir = sm('#8a8f94', 0.4, { metal: 0.65 }), bz = sm('#a8843c', 0.4, { metal: 0.6 }); const c = at(mesh(new THREE.ConeGeometry(0.275, 0.33, 32, 6), ir), 0, 0.17, -0.002, hatG); c.scale.z = 0.94; const p = c.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 0.33 + 0.5, r2 = Math.hypot(p.getX(i), p.getZ(i)); if (r2 > 1e-4) { const k = 0.275 * Math.sqrt(Math.max(0, 1 - y * y * 0.98)) / r2; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } } squareRim(c.geometry, -0.12, 0.08); const b = at(mesh(squareRim(new THREE.CylinderGeometry(0.284, 0.286, 0.06, 40), 1, 2), bz), 0, 0.02, -0.002, hatG); b.scale.z = 0.94; for (let i = 0; i < 4; i++) { const g = at(new THREE.Group(), 0, 0, 0, hatG); g.rotation.y = i * Math.PI / 2; const q = at(mesh(new THREE.TorusGeometry(0.276, 0.018, 5, 12, Math.PI / 2), bz, { cast: false }), 0, 0.012, 0, g); q.scale.set(1, 1.16, 1.4); } at(mesh(new THREE.SphereGeometry(0.028, 8, 6), bz), 0, 0.335, 0, hatG); at(mesh(rbox(0.05, 0.11, 0.022, 0.008), bz, { cast: false }), 0, -0.035, 0.262, hatG); for (const q of [-1, 1]) at(mesh(rbox(0.03, 0.2, 0.15, 0.012), ir), 0.247 * q, -0.1, 0.02, hatG);
     } else if (hat === 'slouch') {
       const crown = at(mesh(new THREE.CylinderGeometry(0.22, 0.29, 0.17, 14), hm), 0, 0.095, 0, hatG); crown.scale.z = 0.92;
       at(mesh(new THREE.BoxGeometry(0.05, 0.02, 0.3), sm(shade(hatColor, -0.08))), 0, 0.182, 0, hatG);
@@ -688,6 +684,9 @@ export function rest(P) {
   P.smile.rotation.z = Math.PI; P.smile.position.y = 0.15; P.smile.scale.set(1, 0.75, 0.6);
 }
 // a downturned mouth
+// a round hat turned into a rounded square at its rim, so it closes round a square head; back to round by height y1
+export function squareRim(g, y0, y1) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z); if (r < 1e-4) continue; const c = Math.abs(x / r), q = Math.abs(z / r), f = 1 / Math.pow(c ** 8 + q ** 8, 1 / 8), u = Math.min(1, Math.max(0, (p.getY(i) - y0) / (y1 - y0))), k = 1 + (f - 1) * (1 - u * u * (3 - 2 * u)); p.setX(i, x * k); p.setZ(i, z * k); } g.computeVertexNormals(); return g; }
+export const rimK = a => 1 / Math.pow(Math.abs(Math.sin(a)) ** 8 + Math.abs(Math.cos(a)) ** 8, 1 / 8);
 export function neutral(P) { if (P.bone) { P.smile.visible = P.open.visible = false; return; } P.smile.visible = true; P.open.visible = false; P.smile.scale.set(0.85, 0.22, 0.6); }
 export function frown(P) { if (P.bone) { P.smile.visible = P.open.visible = false; return; } P.smile.visible = true; P.open.visible = false; P.smile.rotation.z = 0; P.smile.position.y = 0.112; P.smile.scale.set(0.8, 0.5, 0.6); }
 // arm: x = forward swing (negative = forward), z = outward; both in radians, mirrored per side

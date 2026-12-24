@@ -6,7 +6,7 @@ The narration:
 
 > Imagine being put on trial after you're already dead. In the year 897, Pope Stephen VI ordered the body of his predecessor, Pope Formosus, to be dug up and brought into a courtroom. But this wasn't a normal trial. Formosus was dressed in his old papal robes, placed on a throne, and accused of breaking church laws. A deacon was even assigned to speak on behalf of the corpse. Stephen declared him guilty and stripped him of his papal status. But the bizarre decision caused outrage in Rome, and just months later, Stephen himself was overthrown and imprisoned. This became known as the Cadaver Synod, one of the strangest trials in history.
 
-**The narrator** is the curly-haired guy, dressed as a Roman notary of the 890s: a rust wool tunic with purple stripes, a green cloak pinned at the shoulder with a brooch, leg wraps and leather shoes, and a wax tablet for his notes. He wears the same outfit in all four of his scenes.
+**The narrator** is the curly-haired guy, with springy hooked curls and an open smile modelled on the supplied reference picture, dressed as a Roman notary of the 890s: a rust wool tunic with purple stripes, a green cloak pinned at the shoulder with a brooch, leg wraps and leather shoes, and a wax tablet for his notes. He wears the same outfit in all four of his scenes.
 
 **Only the narrator lip-syncs.** Everyone else keeps their mouth closed. **No bun guy in this one.**
 
@@ -14,7 +14,7 @@ The narration:
 
 | Time (s) | Shot |
 |---|---|
-| 0–1.9 | Through the accused's own eyes: bony hands on the arms of a throne, and a furious pope pointing at you. Title. |
+| 0–1.9 | Through the accused's own eyes: pale blocky hands on the arms of a throne, and a furious pope pointing at you. Title. |
 | 1.9–3.6 | The reveal: you have been dead for nine months. |
 | 3.6–5.4 | **The narrator** in a street in Rome. |
 | 5.4–8.4 | Stephen VI gives the order. |
@@ -28,9 +28,11 @@ The narration:
 | 20.8–24.4 | The deacon points at the corpse, bends down to listen, and waits. |
 | 24.4–27.6 | Guilty. The cap comes off and the robes are on the floor. |
 | 27.6–31.1 | Rome rises up. |
-| 31.1–34.0 | Months later: Stephen hears it coming, then is dragged down his own church and loses the cap. |
+| 31.1–32.4 | Months later, the opening shot turned round: now it is Stephen in the throne, and the crowd comes up the nave with torches. |
+| 32.4–34.0 | Stephen is dragged down his own church and loses the cap. |
 | 34.0–35.0 | The cell. |
-| 35.0–37.6 | **The narrator** walks through the court. |
+| 35.0–36.4 | **The narrator** walks through the court. |
+| 36.4–37.6 | A leaf turns in an illuminated chronicle: *Synodus Horrenda*. |
 | 37.6–40.4 | **The narrator** beside Formosus. |
 | 40.4–43.6 | The grave closed again, with candles. End card. |
 
@@ -56,6 +58,9 @@ What is dramatised:
 - The faces, the deacon bending down to listen, the slumping head and the exact staging of the trial.
 - The narrator, the crowd and the dug-up body, which is drawn as a clean cartoon skeleton rather than realistically.
 - The look of the Lateran. The basilica of 897 no longer exists, so the set is based on what is known of early Roman basilicas: a five-aisled hall, reused columns, a mosaic apse and hangings.
+- The illuminated chronicle page. It was drawn for this Short and is not a real document. The writing on it is decorative strokes, not Latin text.
+- The mob entering the basilica. The sources say there was an uprising and Stephen was deposed, not where he was seized.
+- The clergy standing round the apse, and the mosaic saints behind them, which are invented figures.
 - The map is schematic and the route is a guess.
 
 ## Sources
@@ -66,7 +71,7 @@ Used through search extracts: [National Geographic](https://www.nationalgeograph
 
 ## Sound
 
-Everything except the voice is synthesized in `body_main.py`: no samples and no existing music. One short chant in the Dorian mode, written for this Short, is the thread. Synthetic low voices carry it with organ, lyre, frame drum, fiddle and bells. It threatens in the hook, climbs with the ropes, dresses the dead man like a king, tiptoes round the deacon, falls with the verdict, becomes the uprising's drums and ends in the major. The footsteps, ropes, robes, scroll, cap, cell gate and tomb lid are timed to the picture. Mastered to −14 LUFS.
+Everything except the voice is synthesized in `body_main.py`: no samples and no existing music. One short chant in the Dorian mode, written for this Short, is the thread. Synthetic low voices carry it with organ, lyre, frame drum, fiddle and bells. It threatens in the hook, climbs with the ropes, dresses the dead man like a king, tiptoes round the deacon, falls with the verdict, becomes the uprising's drums and ends in the major. The footsteps, ropes, robes, scroll, cap, turning page, cell gate and tomb lid are timed to the picture. Mastered to −14 LUFS.
 
 ## Rebuild
 

@@ -11,11 +11,11 @@ const CLER = (seed, skin, hc, plan, orph, o = {}) => ({ seed, skin, hair: 'tonsu
 const MONK = (seed, skin, hc, c, o = {}) => ({ seed, skin, hair: 'tonsure', hairColor: hc, shirt: c, sleeves: 'long', gown: c, wide: 0.48, cowl: c, peplum: c, girdle: '#cbb48a', pants: c, shoes: '#3a281c', dalm: true, ...o });
 const GUARD = (seed, skin, hc, o = {}) => MAN(seed, skin, 'short', hc, '#8a2e26', '#d2a84c', '#6a5a44', { mail: '#8b9096', hat: 'spangen', cloak: '#5e1f1c', ...o });
 export const LOOKS = {
-  nar: { skin: '#f1caa6', hair: 'curly', hairColor: '#6b4124', browColor: '#4a2c18', seed: 11, shirt: '#a4552e', sleeves: 'long', tunicq: true, hemc: '#e2bf6a', clavi: '#5e2a4a', mantle: '#3f5e4a', cloak: '#3f5e4a', pants: '#8a7a5e', winin: '#d8c8a0', shoes: '#4a2e20' },
+  nar: { skin: '#f1caa6', hair: 'curly', hairColor: '#7a4526', browColor: '#4a2c18', seed: 11, shirt: '#a4552e', sleeves: 'long', tunicq: true, hemc: '#e2bf6a', clavi: '#5e2a4a', mantle: '#3f5e4a', cloak: '#3f5e4a', pants: '#8a7a5e', winin: '#d8c8a0', shoes: '#4a2e20' },
   steph: CLER(301, '#e9bd98', '#4a3a30', '#8e1f2c', '#dcae48', { beard: '#4a3a30', pall: true, hat: 'phryg', hatColor: '#f8f4ea', bandColor: '#d8a83c', lappets: true, wrinkles: 0.4, cuffs: '#dcae48' }),
   steph2: { ...MAN(301, '#e3b893', 'tonsure', '#4a3a30', '#cfc3a6', '#b8aa8a', '#a89a7c', { beard: '#4a3a30', wrinkles: 0.6, winin: null }) },
-  form: CLER(816, '#cdb88e', '#8a7a62', '#b8893a', '#f0dca0', { hair: 'none', skull: true, bony: true, pall: true, hat: 'phryg', hatColor: '#e8e0cc', bandColor: '#b8903a', shirt: '#ddd2b8', gown: '#d9cdb2', cuffs: '#b8903a' }),
-  form2: CLER(816, '#cdb88e', '#8a7a62', null, null, { hair: 'none', skull: true, bony: true, planeta: null, shirt: '#cfc2a4', gown: '#cbbd9e' }),
+  form: CLER(816, '#cdb88e', '#8a7a62', '#b8893a', '#f0dca0', { hair: 'none', skull: true, pall: true, hat: 'phryg', hatColor: '#e8e0cc', bandColor: '#b8903a', shirt: '#ddd2b8', gown: '#d9cdb2', cuffs: '#b8903a' }),
+  form2: CLER(816, '#cdb88e', '#8a7a62', null, null, { hair: 'none', skull: true, planeta: null, shirt: '#cfc2a4', gown: '#cbbd9e' }),
   deac: { ...CLER(311, '#f3cda8', '#7a4a26', null, null), planeta: null, clavi: '#9c2a30', dalm: true, eyeScale: 1.12, shirt: '#f6f0e2', gown: '#f4eddd' },
   nota: { ...MONK(312, '#e8bd96', '#2e221a', '#4a5468'), cowl: null, cloak: '#38404e' }, nota2: { ...MONK(313, '#f0c8a2', '#9a6434', '#6a5a3e'), cowl: null, cloak: '#54472e' },
   b0: CLER(321, '#eec4a0', '#cfc7ba', '#2f5a4a', '#d8b45a', { beard: '#cfc7ba', wrinkles: 0.8 }), b1: CLER(322, '#dcae86', '#2a201a', '#3c4f86', '#d8b45a', { beard: '#2a201a' }), b2: CLER(323, '#f1cba6', '#8a5a30', '#8a5426', '#ecd08a'), b3: CLER(324, '#e4b790', '#8a8074', '#6a2a4c', '#d8b45a', { wrinkles: 0.6 }),

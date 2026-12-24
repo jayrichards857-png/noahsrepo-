@@ -118,8 +118,8 @@ fx.add(fade(crowd(3.6, 1.0, 113, 0.95), 0.25, 0.4), 27.5, 0.030, -0.3); fx.add(f
 for j in range(12): fx.add(boot(1.0, 120 + j), 27.62 + 0.29 * j, 0.022, -0.3 + 0.6 * (j % 2))
 fx.add(crackle(3.5, 1.0, 26, 116), 27.55, 0.014, 0.4)
 # ---- 15. months later: it reaches the door ----
-fx.add(fade(filt(crowd(1.6, 1.0, 130, 0.9), 100, 700), 0.2, 0.2), 31.05, 0.026, 0.0)
-for at in (31.42, 31.86, 32.24): fx.add(thud(1.0, 131, 62), at, 0.050, 0.0)
+fx.add(shaped(crowd(1.6, 1.0, 130, 0.9), [(0, 0.3), (0.5, 0.7), (1.3, 1.0), (1.6, 0.0)]), 31.05, 0.034, 0.0); fx.add(fade(crackle(1.4, 1.0, 26, 137), 0.15, 0.2), 31.05, 0.014, 0.2)   # the mob comes up the nave with torches
+for j in range(9): fx.add(boot(1.0, 131 + j), 31.10 + 0.145 * j + 0.03 * hsh(j, 5), 0.016 + 0.0015 * j, -0.4 + 0.8 * hsh(j, 6))
 fx.add(creak(0.3, 1.0, 200, 132), 31.55, 0.012, 0.0); fx.add(silk(0.4, 1.0, 133), 31.55, 0.014, 0.0)
 # ---- 16. dragged out: the cap goes ----
 fx.add(fade(crowd(1.75, 1.0, 134, 1.0), 0.15, 0.2), 32.35, 0.034, 0.0)
@@ -130,8 +130,9 @@ fx.add(swish(0.8, 0.3, 135), 33.34, 0.016, 0.2); fx.add(thud(0.9, 136, 190), 33.
 fx.add(creak(0.3, 1.0, 330, 138), 34.02, 0.014, 0.2); fx.add(slam(1.0, 139), 34.32, 0.070, 0.1); fx.add(clink(0.8, 160), 34.70, 0.012, 0.2)
 for at in (34.55, 34.9): fx.add(bell(1750, 0.12, 1.0) * seg(int(0.12 * SR), 0.001, 0.08), at, 0.004, -0.4)
 # ---- 18. the narrator walks the empty court; his tablet; the tomb with its candles ----
-for j, at in enumerate(walk_steps(34.9, 0.62, 0.36, 35.1, 37.5)): fx.add(soft(0.9, 170 + j), at, 0.020, -0.1 + 0.2 * (j % 2))
-fx.add(silk(0.4, 1.0, 180), 36.5, 0.008, 0.0); fx.add(silk(0.4, 1.0, 181), 38.35, 0.008, -0.2); fx.add(scrape(0.55, 1.0, 182), 40.30, 0.024, 0.0); fx.add(thud(1.0, 183, 66), 40.82, 0.044, 0.0)
+for j, at in enumerate(walk_steps(34.9, 0.62, 0.36, 35.1, 36.38)): fx.add(soft(0.9, 170 + j), at, 0.020, -0.1 + 0.2 * (j % 2))
+fx.add(shaped(rustle(0.62, 1.0, 120, 900, 7000, 180), [(0, 0.2), (0.22, 1.0), (0.45, 0.6), (0.62, 0.0)]), 36.42, 0.026, 0.1); fx.add(swish(1.0, 0.3, 184), 36.60, 0.016, 0.0); fx.add(thud(1.0, 185, 150), 36.98, 0.016, -0.2)   # a vellum leaf turns and lies down
+fx.add(fade(crackle(1.1, 1.0, 14, 186), 0.1, 0.2), 36.45, 0.006, 0.3); fx.add(silk(0.4, 1.0, 181), 38.35, 0.008, -0.2); fx.add(scrape(0.55, 1.0, 182), 40.30, 0.024, 0.0); fx.add(thud(1.0, 183, 66), 40.82, 0.044, 0.0)
 # ---- the lettering: a quiet stylus on wax ----
 for e in evs:
     k = e['kind']; at = e['t']
