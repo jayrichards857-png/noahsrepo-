@@ -1,0 +1,30 @@
+  const SOUR = ['hook', 'war', 'seoul'];
+  const smile = P => { P.smile.visible = true; P.open.visible = false; P.smile.scale.set(0.95, 0.6, 0.6); P.smile.rotation.z = Math.PI; };
+  const SM0 = CAST.map(P => [P.smile.position.y, P.smile.rotation.z]);
+  const applyShot = (sh, t) => {
+    CAST.forEach((P, i) => { P.root.visible = false; P.root.scale.setScalar(1); P.root.rotation.order = 'XYZ'; P.eyes.forEach(e => e.scale.y = 1); if (P.neck) P.neck.rotation.set(0, 0, 0); if (P !== C.nar) { P.smile.position.y = SM0[i][0]; P.smile.rotation.z = SM0[i][1]; } });
+    hideAll(); sh[3](t);
+    CAST.forEach(P => { if (!P.root.visible || P === C.nar) return; if (SOUR.includes(sh[0]) || (P === C.lb && ['verdict', 'award'].includes(sh[0])) || (P === C.b1 && sh[0] === 'verdict')) frown(P); else if (sh[0] === 'settle' || (sh[0] === 'verdict' && (P === C.la || P === C.a1))) smile(P); else neutral(P); });
+    if (window.CAM) cam(V(...window.CAM[0]), V(...window.CAM[1]), window.CAM[2] || 40);
+    { const fw = V(0, 0, 0), d = V(0, 0, 0); camera.getWorldDirection(fw); for (const s of [...NRM, ...GLOW]) if (s.visible && s.scale.x > 0.4) { const z = d.copy(s.position).sub(camera.position).dot(fw), k = clamp((z - 0.6) / 1.6); s.material.opacity *= k * k * (3 - 2 * k); if (k <= 0) s.visible = false; } }   // mist thins out near the lens, so nothing pops
+    sky.position.copy(camera.position); skyMat.uniforms.ctime.value = t;
+  };
+  // dissolves (seconds) into each shot; the rest are straight cuts on the action
+  const DISS = { nar1: 0.3, sue: 0.2, patent: 0.25, seoul: 0.3, map: 0.25, jury: 0.35, nar2: 0.35, scotus: 0.4, part: 0.25, jury2: 0.35, award: 0.3, nar3: 0.35, settle: 0.4, nar4: 0.35, end: 0.5 };
+  window.renderFrame = tIn => {
+    const t = Math.min(tIn, DURATION - 1 / FPS);
+    const i = SHOTS.findIndex(s => t >= s[1] && t < s[2]), sh = SHOTS[Math.max(0, i)], dz = DISS[sh[0]] || 0;
+    const prevShot = dz && i > 0 && t < sh[1] + dz ? SHOTS[i - 1] : null;
+    if (prevShot) { applyShot(prevShot, t); composer.render(); prevCtx.clearRect(0, 0, 1080, 1920); prevCtx.drawImage(renderer.domElement, 0, 0); prevCanvas.style.opacity = 1 - ease(range(t, sh[1], sh[1] + dz)); }
+    else prevCanvas.style.opacity = 0;
+    applyShot(sh, t);
+    composer.render();
+    updateOverlay(t, PINOUT);
+  };
+  window.overlayEvents = overlayEvents;
+  window.DBG = { S, C, camera, SHOTS, PROPS, ANIMALS: {}, scene, renderer, composer };
+  window.DURATION = DURATION;
+  window.renderFrame(0);
+  window.ready = true;
+}
+init().catch(e => { console.error(e); window.initError = String(e && e.stack || e); });
