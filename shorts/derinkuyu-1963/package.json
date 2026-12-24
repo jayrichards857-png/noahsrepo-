@@ -1,0 +1,20 @@
+{
+  "name": "derinkuyu-1963",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the underground city of Derinkuyu, found behind a basement wall in 1963",
+  "scripts": {
+    "stills": "node render.js stills 0.44 5 7.4 9.2 11 13.3 15.7 17.6 19 21.5 22.7 23.5 24.3 25.6 28 29.6 31.6 33 35.5 37.6 38.6 40.8 41.9 44 46.5",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.7 0.025",
+    "rockcheck": "node shellclip.js 0.03 9 11 13.5 21.5 22.5 25 28 30 31.7 33",
+    "mix": "bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 47.6 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart derinkuyu.mp4",
+    "zcheck": "node depthflick.js 0.3 5 7 9.2 11.3 13.3 15.8 18 19.5 21.6 22.6 23.5 24.3 25.6 27.5 29.5 31 33 35 37 39.5 41 42.3 46"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
