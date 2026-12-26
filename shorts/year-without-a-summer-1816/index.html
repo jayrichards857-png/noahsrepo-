@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>The Year Without a Summer</title>
+<style>
+@font-face { font-family: 'Rubik'; font-weight: 500; src: url(node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 700; src: url(node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 800; src: url(node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 800; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 600; font-style: italic; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: italic; src: url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2); }
+/* after the reference POV clips: white serif type, one red keyword, a day-and-clock header, a counter top-left; a warm vintage grade */
+:root { --cream: #f6eedf; --red: #e0483a; --ink: #140e0a; --muted: #e8dcc4; }
+html, body { margin: 0; background: #000; overflow: hidden; font-variant-numeric: lining-nums tabular-nums; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#stage > canvas { position: absolute; inset: 0; display: block; }
+.layer { position: absolute; pointer-events: none; }
+#grade { inset: 0; background: radial-gradient(ellipse 92% 68% at 50% 50%, rgba(0,0,0,0) 55%, rgba(18,8,2,0.4) 100%), linear-gradient(180deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 68%, rgba(0,0,0,0.36) 100%); }
+#warm { inset: 0; background: rgba(214,168,112,0.10); mix-blend-mode: soft-light; }
+#sepia { inset: 0; background: rgba(120,90,54,0.05); mix-blend-mode: color; }
+#grain { inset: 0; width: 1080px; height: 1920px; opacity: 0.07; mix-blend-mode: overlay; }
+#flash { inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(255,250,235,1), rgba(255,214,150,0.8) 55%, rgba(255,170,90,0.35) 100%); opacity: 0; mix-blend-mode: screen; }
+.sh { text-shadow: 0 2px 18px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.75); }
+.caps { font-family: 'Rubik', sans-serif; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+/* header: the day in small caps over a big clock or date */
+#hdr { left: 0; right: 0; top: 104px; text-align: center; color: var(--cream); opacity: 0; }
+#hdrA { font-size: 24px; }
+#hdrB { font: 700 74px/1.05 'Playfair Display', serif; margin-top: 2px; letter-spacing: 0.01em; }
+/* top-left counter */
+#ctr { left: 60px; top: 120px; color: var(--cream); opacity: 0; width: 560px; isolation: isolate; }
+#ctr::before { content: ''; position: absolute; left: -90px; top: -70px; width: 660px; height: 360px; z-index: -1; background: radial-gradient(ellipse at 35% 50%, rgba(14,8,4,0.5), rgba(14,8,4,0.24) 45%, rgba(14,8,4,0) 72%); }
+#ctrL { font-size: 22px; white-space: nowrap; }
+#ctrN { white-space: nowrap; font: 700 96px/1.0 'Playfair Display', serif; margin: 2px 0 0 -4px; }
+#ctrN .u { font: italic 600 46px 'Playfair Display', serif; margin-left: 12px; color: var(--muted); }
+#ctrS { font: italic 600 30px 'Playfair Display', serif; color: var(--muted); margin-top: 22px; }
+#ctrR { height: 3px; width: 300px; background: var(--cream); margin-top: 14px; transform-origin: left; opacity: 0.85; }
+/* title */
+#title { left: 0; right: 0; top: 120px; text-align: center; color: var(--cream); opacity: 0; }
+#tTop { font-size: 24px; }
+#tRule { width: 160px; height: 2px; margin: 18px auto 10px; background: var(--red); }
+#tA { font: italic 600 62px/1.1 'Playfair Display', serif; color: var(--muted); }
+#tB { font: 800 70px/1.1 'Playfair Display', serif; }
+#tC { font: 800 142px/0.98 'Playfair Display', serif; color: var(--red); }
+/* captions */
+#cap { left: 60px; right: 60px; top: 1230px; text-align: center; font: italic 600 70px/1.14 'Playfair Display', serif; color: #ffffff; }
+#cap .w { display: inline-block; margin: 0 0.1em; opacity: 0; transform: translateY(10px); }
+#cap .w { -webkit-text-stroke: 7px rgba(22,8,4,0.72); paint-order: stroke fill; }
+#cap .k { color: #ff6250; }
+#cap { text-shadow: 0 0 6px rgba(20,6,2,0.95), 0 0 20px rgba(20,6,2,0.8), 0 2px 5px rgba(0,0,0,0.9); }
+/* fact chip */
+#chip { left: 50%; top: 1460px; transform: translateX(-50%); white-space: nowrap; color: var(--cream); opacity: 0; font: italic 600 36px 'Playfair Display', serif; background: rgba(14,9,6,0.74); border: 1.5px solid rgba(246,238,223,0.35); border-radius: 12px; padding: 14px 30px 16px 26px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); display: flex; align-items: center; gap: 16px; }
+#chip i { display: inline-block; width: 4px; height: 34px; background: var(--red); }
+/* map labels: ink on the parchment */
+.lbl { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font: 800 46px/1 'Playfair Display', serif; color: #4a1610; text-shadow: 0 0 10px #f4e6c0, 0 0 10px #f4e6c0, 0 0 18px #f4e6c0, 0 0 4px #f4e6c0; }
+.lbl.w { font-style: italic; font-weight: 700; font-size: 54px; color: #fff6e4; -webkit-text-stroke: 7px rgba(22,8,4,0.72); paint-order: stroke fill; text-shadow: 0 0 14px rgba(20,6,2,0.85); }
+.lbl.w.red { color: #ff6250; }
+.rk { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; text-align: center; color: var(--cream); background: rgba(14,9,6,0.72); border: 1.5px solid rgba(224,184,90,0.6); border-radius: 12px; padding: 12px 24px 14px; font: 800 44px/1.1 'Playfair Display', serif; box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+.rk small { display: block; font: italic 600 32px/1.25 'Playfair Display', serif; color: #ecd9a8; }
+/* end card */
+#end { left: 0; right: 0; top: 1180px; text-align: center; color: var(--cream); opacity: 0; isolation: isolate; }
+#end::before { content: ''; position: absolute; left: -40px; right: -40px; top: -230px; bottom: -220px; z-index: -1; background: radial-gradient(ellipse 62% 50% at 50% 50%, rgba(14,8,4,0.5), rgba(14,8,4,0.3) 55%, rgba(14,8,4,0) 100%); }
+#eA { font-size: 24px; }
+#eB { font: 800 78px/1.02 'Playfair Display', serif; margin-top: 22px; }
+#eB span { color: var(--red); }
+#eC { font: italic 600 50px/1.3 'Playfair Display', serif; color: var(--muted); margin-top: 22px; }
+#eD { margin: 28px auto 0; width: 220px; height: 2px; background: var(--red); }
+#eQ { font: italic 600 46px/1.36 'Playfair Display', serif; color: var(--cream); margin: 32px 90px 0; }
+.bar { font: 700 34px/1 'Rubik', sans-serif; color: #26303c; text-shadow: 0 0 6px #eef0ee, 0 0 10px #eef0ee; }
+</style></head>
+<body><div id="stage">
+<canvas id="prev" class="layer" width="1080" height="1920" style="inset:0;opacity:0"></canvas>
+<div id="warm" class="layer"></div>
+<div id="sepia" class="layer"></div>
+<div id="flash" class="layer"></div>
+<div id="grade" class="layer"></div>
+<canvas id="grain" class="layer" width="270" height="480"></canvas>
+<div id="hdr" class="layer sh"><div id="hdrA" class="caps"></div><div id="hdrB"></div></div>
+<div id="ctr" class="layer sh"><div id="ctrL" class="caps"></div><div id="ctrN"></div><div id="ctrS"></div><div id="ctrR"></div></div>
+<div id="title" class="layer sh"><div id="tTop" class="caps">POV: it is July 1816</div><div id="tRule"></div><div id="tA">and you woke up to</div><div id="tC">winter</div></div>
+<div id="lN" class="lbl">New England</div><div id="lE" class="lbl">Europe</div><div id="lT" class="lbl">Mount Tambora</div><div id="lT2" class="lbl">Mount Tambora</div><div id="lA" class="lbl w">ash</div><div id="lS" class="lbl w red">sulfur gas</div>
+<div id="cap" class="layer sh"></div>
+<div id="chip" class="layer"><i></i><span id="chipT"></span></div>
+<div id="black" class="layer" style="inset:0;background:#000;opacity:0"></div>
+<div id="end" class="layer sh"><div id="eA" class="caps">Mount Tambora, 1815</div><div id="eB">One volcano.<br><span>A year without a summer.</span></div><div id="eD"></div><div id="eQ">At least 71,000 people are<br>thought to have died in Indonesia.</div></div>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="./scene.js"></script>
+</body></html>
