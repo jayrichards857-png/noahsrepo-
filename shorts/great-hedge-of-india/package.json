@@ -1,0 +1,19 @@
+{
+  "name": "great-hedge-of-india",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the Great Hedge of India, a wall of thorns grown to protect a salt tax",
+  "scripts": {
+    "stills": "node render.js stills 1.2 3.3 4.6 5.8 7.5 9.6 11.8 14.2 16.6 18.4 20.6 24 26 28 30.1 31.8 33.5 34.9 36.3 38 39.7 41.8 43.4 44.6",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.35 0.03",
+    "mix": "bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 45.6 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart great-hedge-of-india.mp4",
+    "zcheck": "node depthflick.js 1.2 3.3 4.6 5.8 7.5 9.6 11.8 14.2 16.6 18.4 20.6 24 26 28 30.1 31.8 33.5 34.9 36.3 38 39.7 41.8 43.4 44.6"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
