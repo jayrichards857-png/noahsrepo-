@@ -1,0 +1,19 @@
+{
+  "name": "cullinan-diamond-1905",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the Cullinan Diamond, found in 1905 and sent to England by registered post",
+  "scripts": {
+    "stills": "node render.js stills 1 2.3 3.97 5.6 7.6 8.6 9.9 12.6 15.4 17.2 18.8 20.4 22.2 23.7 24.4 25.4 27.2 29.0 30.7 32.9 34.4 35.9 38 40.4 42 42.5 43.8 45 46.8 49.5",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.35 0.03",
+    "mix": "bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 50.6 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart cullinan-diamond-1905.mp4",
+    "zcheck": "node depthflick.js 1 2.3 3.97 5.6 7.6 8.6 9.9 12.6 15.4 17.2 18.8 20.4 22.2 23.7 24.4 25.4 27.2 29.0 30.7 32.9 34.4 35.9 38 40.4 42 42.5 43.8 45 46.8 49.5"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
