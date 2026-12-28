@@ -1,0 +1,19 @@
+{
+  "name": "republic-of-minerva-1972",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the Republic of Minerva, a country built on a Pacific reef in 1972",
+  "scripts": {
+    "stills": "node render.js stills 0.6 1.6 3.2 5.2 6.6 8 9.6 11.6 13.5 16 17.8 20.4 22.6 24.4 26 27.2 28.4 30.4 33.4 35.2 37.4 39.2 40.4 41.8 43.6 46.2 48.6 51 54.4",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.35 0.03",
+    "mix": "bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 55.4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart republic-of-minerva-1972.mp4",
+    "zcheck": "node depthflick.js 0.6 1.6 3.2 5.2 6.6 8 9.6 11.6 13.5 16 17.8 20.4 22.6 24.4 26 27.2 28.4 30.4 33.4 35.2 37.4 39.2 40.4 41.8 43.6 46.2 48.6 51 54.4"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
