@@ -1,0 +1,19 @@
+{
+  "name": "flying-hot-dog-lawsuit-2009",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: Coomer v. Kansas City Royals, the flying hot dog lawsuit, 2009 to 2015",
+  "scripts": {
+    "stills": "node render.js stills 0.8 1.9 3.3 4.4 5.6 7 9 11.5 14 16.4 16.9 18.4 20.2 22.2 24 26.4 28.4 30.6 32.4 33.8 36.6 40.4 42.6 44 46.2 48.5 51.4 54 56.3",
+    "frames": "node render.js frames 4 1",
+    "events": "node yt.js && node ev.js",
+    "clipcheck": "bash clipall.sh 0.35 0.03",
+    "mix": "python3 nm/score.py && bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 57.6 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart flying-hot-dog-lawsuit-2009.mp4",
+    "zcheck": "node depthflick.js 0.8 1.9 3.3 4.4 5.6 7 9 11.5 14 16.4 16.9 18.4 20.2 22.2 24 26.4 28.4 30.6 32.4 33.8 36.6 40.4 42.6 44 46.2 48.5 51.4 54 56.3"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
