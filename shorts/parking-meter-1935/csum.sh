@@ -1,0 +1,2 @@
+# summary of clip.*.txt: worst case per pair, leaving out the curved stands (their bounding boxes are not solid)
+cat clip.?.txt | grep -v "^done" | tr ';' '\n' | sed 's/^[0-9.]* | //' | grep -v '\(GAL\|JURB\)[.0-9]* vs root:RoundedBox#[0-9]*@[-0-9.,]*e[0-9.]*,0.04,' | grep -v "e93.17\|e[3-9][0-9]\.[0-9]*,\|e[1-9][0-9][0-9]" | awk '{split($3,a,"#"); k=$1" vs "a[1]; v=$4; if(!(k in m)||v>m[k]){m[k]=v;l[k]=$0} n[k]++} END{for(k in m) print m[k], n[k], substr(l[k],1,170)}' | sort -rn > cs.txt; wc -l cs.txt

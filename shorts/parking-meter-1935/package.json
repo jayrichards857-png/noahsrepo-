@@ -1,0 +1,20 @@
+{
+  "name": "parking-meter-1935",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the first parking meter, Oklahoma City, 1935",
+  "scripts": {
+    "stills": "node render.js stills 0.5 1.6 2.6 5 6.8 8.8 11.4 13.4 15.2 17.8 20 22.2 24 26.6 29.2 31.2 33.2 36 39.2 41.4 42.8 44.2 45.8 47.6 49.4 51.4",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.4 0.03",
+    "mix": "python3 nm/score.py && bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 52.4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart parking-meter-1935.mp4",
+    "zcheck": "node depthflick.js 0.5 1.6 2.6 5 6.8 8.8 11.4 13.4 15.2 17.8 20 22.2 24 26.6 29.2 31.2 33.2 36 39.2 41.4 42.8 44.2 45.8 47.6 49.4 51.4",
+    "popcheck": "node popck.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
