@@ -1,0 +1,21 @@
+{
+  "name": "stork-derby-1926",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the Great Stork Derby, Toronto, 1926-1936",
+  "scripts": {
+    "stills": "node render.js stills 0.6 1.6 4.4 7 9.4 11.2 12.8 14.8 16.9 18.9 20.5 22.6 25.6 27.8 29.4 31.2 33 35 37.5 39.2 41.4 43.6 45.7 46.9 47.9 49 51.4 54.3",
+    "frames": "node render.js frames 4 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.4 0.03",
+    "mix": "python3 nm/score.py && bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 54.8 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart stork-derby-1926.mp4",
+    "zcheck": "node depthflick.js 1.5 4.6 7.8 9.4 18.6 22.8 26 29.5 31.2 33 35 37.6 39.2 41.4 43.6 46.8 47.9 52",
+    "popcheck": "node popck.js",
+    "planecheck": "node coplane.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}
