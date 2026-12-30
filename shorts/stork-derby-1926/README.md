@@ -24,7 +24,7 @@ Video: `stork-derby-1926.mp4` (1080×1920, 30 fps, 54.8 s).
 | 38.3–42.4 | Four mothers on the steps, then all four families. |
 | 42.4–45.0 | A courtroom, and a fortune pushed into four equal piles. |
 | 45.0–47.4 | A banknote on the pavement and Millar behind a pillar, watching. |
-| 47.4–50.0 | A newspaper lunch, and the photograph it turns into. |
+| 47.4–50.0 | A picnic for the contest families, and the photograph it turns into. |
 | 50.0–54.8 | The narrator on the opening street with the prams going by. End card. |
 
 ## Facts used
@@ -33,12 +33,12 @@ Video: `stork-derby-1926.mp4` (1080×1920, 30 fps, 54.8 s).
 - His will called itself "necessarily uncommon and capricious". Its last clause left the rest of his estate, ten years later, to the mother who had given birth in Toronto to the greatest number of children, as shown by the official registrations. A tie meant equal shares.
 - The estate grew a great deal in those ten years, largely through land beside the Detroit–Windsor Tunnel.
 - Eleven families competed. Seven were ruled out. The Supreme Court of Canada upheld the will.
-- Four mothers tied with nine children each: Annie Smith, Kathleen Nagle, Lucy Timleck and Isabel MacLean. Each received about $110,000. Two other women were paid $12,500 each to end their claims.
-- The Toronto Daily Star followed the story most closely, and a newspaper gave an outdoor lunch for leading families in 1936.
+- Four mothers tied with nine children each: Annie Smith, Kathleen Nagle, Lucy Timleck and Isabel MacLean. Each received about $100,000. Two other women were paid $12,500 each to end their claims.
+- The race was largely made by the press. Mark Wilton's thesis calls it "essentially a media created event". In July 1936 six of the couples went to a picnic at an inn on the Rouge River. The thesis thinks the Toronto Daily Star probably paid for it, because no other paper covered it.
 
 Things to know about the narration and the story:
 - "In 1936, four women were tied" is a shortcut. The ten years ended on 31 October 1936, but the courts did not settle who had won until 1938.
-- Sources disagree on the money. Wikipedia gives $110,000 each and an estate of $568,106; others give $125,000 each, or a total of $500,000 or $750,000. The video says "about" $500,000 and "more than $100,000 each".
+- Sources disagree on the money. Wikipedia gives $110,000 each and an estate of $568,106. Wilton gives about $100,000 each, with reports from $75,000 to $125,000, and says the estate rose to $750,000 and was back at $500,000 by 1936. The video says "about" for both.
 - Speech-to-text writes the name as Miller. The real spelling is Millar, and the video uses it.
 - The contest ran through the Great Depression and most of the families were poor. Three of the four winners paid back relief money to the city.
 - The story of the banknote on the pavement is repeated in many places but has no solid source, so the video says "said to be".
@@ -48,6 +48,7 @@ What is staged or simplified:
 - The clause is shortened on the page. The missing words are marked with dots.
 - The strongroom, the reading of the will with everyone gasping, the chalkboard and the four mothers together on the City Hall steps are imagined scenes.
 - The money piles stand for equal shares. Nobody was paid in cash across a courtroom.
+- The picnic is an illustration. Six couples were there; the setting and the children in the picture are imagined.
 - Shop names, newspaper titles and headlines are invented and generic. No real masthead is copied.
 - The map pins are major cities. They stand for national attention and are not a list of places that printed the story.
 - I found no source for the hour at which the ten years ended, so the clock is not labelled.
@@ -55,9 +56,9 @@ What is staged or simplified:
 
 ## Sources
 
-Read: [Great Stork Derby](https://en.wikipedia.org/wiki/Great_Stork_Derby) and [Charles Vance Millar](https://en.wikipedia.org/wiki/Charles_Vance_Millar), and in part [Osgoode Hall](https://en.wikipedia.org/wiki/Osgoode_Hall), [Old City Hall](https://en.wikipedia.org/wiki/Old_City_Hall_(Toronto)), [Peter Witt streetcar](https://en.wikipedia.org/wiki/Peter_Witt_streetcar) and [Toronto streetcar system](https://en.wikipedia.org/wiki/Toronto_streetcar_system) (Wikipedia).
+Read: the relevant parts of [Mark Wilton's 1994 thesis, "Bearing the Burden"](https://gwern.net/doc/history/1994-wilton.pdf), [Great Stork Derby](https://en.wikipedia.org/wiki/Great_Stork_Derby) and [Charles Vance Millar](https://en.wikipedia.org/wiki/Charles_Vance_Millar), and in part [Osgoode Hall](https://en.wikipedia.org/wiki/Osgoode_Hall), [Old City Hall](https://en.wikipedia.org/wiki/Old_City_Hall_(Toronto)), [Peter Witt streetcar](https://en.wikipedia.org/wiki/Peter_Witt_streetcar) and [Toronto streetcar system](https://en.wikipedia.org/wiki/Toronto_streetcar_system) (Wikipedia).
 
-Read only as excerpts in search results, because the pages could not be opened from here: [Mark Wilton's 1994 thesis](https://gwern.net/doc/history/1994-wilton.pdf), [Smithsonian Magazine](https://www.smithsonianmag.com/history/an-eccentric-tycoon-left-a-fortune-to-the-winner-of-a-baby-making-contest-the-great-stork-derby-divided-canadians-during-the-great-depression-180988575/), [Snopes](https://www.snopes.com/fact-check/the-great-stork-derby/), [The Canadian Encyclopedia](https://thecanadianencyclopedia.ca/en/article/charles-vance-millar), [Canadian History Ehx](https://canadaehx.com/2023/08/01/the-great-stork-derby/), [Historicist](https://authory.com/ChrisBateman/Historicist-The-Great-Stork-Derby-ab91f5646c997484e85efa49aa6d06655) and [Time](https://time.com/archive/6647413/the-commonwealth-birth-race). The Star's special interest, the 1936 lunch and the lower payout totals come from these excerpts.
+Read only as excerpts in search results, because the pages could not be opened from here: [Smithsonian Magazine](https://www.smithsonianmag.com/history/an-eccentric-tycoon-left-a-fortune-to-the-winner-of-a-baby-making-contest-the-great-stork-derby-divided-canadians-during-the-great-depression-180988575/), [Snopes](https://www.snopes.com/fact-check/the-great-stork-derby/), [The Canadian Encyclopedia](https://thecanadianencyclopedia.ca/en/article/charles-vance-millar), [Canadian History Ehx](https://canadaehx.com/2023/08/01/the-great-stork-derby/), [Historicist](https://authory.com/ChrisBateman/Historicist-The-Great-Stork-Derby-ab91f5646c997484e85efa49aa6d06655) and [Time](https://time.com/archive/6647413/the-commonwealth-birth-race).
 
 ## Sound
 

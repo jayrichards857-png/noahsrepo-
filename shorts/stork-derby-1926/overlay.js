@@ -15,12 +15,12 @@ const HDR_ON = [[8.47, 10.16], [10.35, 11.93], [12.13, 13.5], [21.55, 23.86], [2
 const COUNTERS = [[3.22, 5.5, 'Babies next door', 1, 9, [3.18, 3.45, 3.72, 3.99, 4.26, 4.53, 4.8, 5.12], 0, '', 'and counting', 0, '', 0], [6.62, 8.3, 'The fortune', 0, 500000, 6.7, 7.7, '', 'about, by the final award', 0, '$', 1], [18.06, 19.9, 'Registered births', 0, 2, [18.42, 19.3], 0, '', 'only official ones counted', 0, '', 0]];
 const CHIPS = [
   [14.2, 15.9, '“Necessarily uncommon and capricious”'],
-  [25.7, 27.05, 'The Toronto Daily Star followed it most closely'],
+  [25.7, 27.05, 'Toronto’s newspapers turned it into a race'],
   [28.6, 30.3, 'Eleven families competed'],
   [36.95, 38.26, 'Seven other families were ruled out'],
-  [43.95, 44.98, 'More than $100,000 each'],
+  [43.95, 44.98, 'About $100,000 each'],
   [46.2, 47.36, 'Said to be his favourite prank'],
-  [48.5, 49.98, 'A newspaper lunch for leading families, 1936'],
+  [48.5, 49.98, 'A picnic for contest families, July 1936'],
 ];
 const MAPS = [['toronto', 'toronto', 32.2, 33.7, 1, 34], ['montreal', 'montreal', 32.36, 33.7, -1, -30], ['winnipeg', 'winnipeg', 32.6, 33.7, 0, -40], ['vancouver', 'vancouver', 32.96, 33.7, 1, -46], ['halifax', 'halifax', 32.5, 33.7, 0, -48], ['n0', 'n0', 40.3, 42.1, 0, -10], ['n1', 'n1', 40.45, 42.1, 0, -10], ['n2', 'n2', 40.6, 42.1, 0, -10], ['n3', 'n3', 40.75, 42.1, 0, -10]];
 const END = [52.3, 54.8], BLACK = [54.48, 54.77];
