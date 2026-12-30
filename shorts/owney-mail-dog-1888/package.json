@@ -1,0 +1,21 @@
+{
+  "name": "owney-mail-dog-1888",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: Owney, the mail dog who travelled the world, 1888-1897",
+  "scripts": {
+    "stills": "node render.js stills 0.5 2.4 4 5.4 7.4 9.4 11.4 14.4 17 19.4 22.2 23.6 25.9 28.4 30.4 31.8 33.4 34.5 35.3 36 37 38.6 39.9 41.5 43.3 46 48.8 50.8 52.4 53.4 54.6 57 60.4",
+    "frames": "node render.js frames 3 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.4 0.03",
+    "mix": "python3 nm/score.py && bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 61.2 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart owney-mail-dog.mp4",
+    "zcheck": "node depthflick.js 0.5 2.4 4 5.4 7.4 9.4 11.4 14.4 17 19.4 21.6 23.6 25.4 28 30.4 33.4 34.5 35.3 36 37 38.4 41.5 45 48.5 50.8 52.4 57 59.6",
+    "popcheck": "node popck.js",
+    "planecheck": "node coplane.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}

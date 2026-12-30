@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+// do any two of Owney's tags cut into each other? every tag is sampled as a thin plate and tested against the outline of every other
+import * as THREE from 'three'; import * as D from './owney.js';
+const inP = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i].y > y) !== (P[j].y > y) && x < (P[j].x - P[i].x) * (y - P[i].y) / (P[j].y - P[i].y) + P[i].x) c = !c; return c; };
+const PL = {}; for (const k in D.SHAPES) { const s = new THREE.Shape(); D.SHAPES[k](s); const P = s.getPoints(9), G = []; for (let x = -0.066; x <= 0.066; x += 0.004) for (let y = -0.126; y <= 0.004; y += 0.004) if (inP(P, x, y)) G.push([x, y]); P.forEach(p => G.push([p.x, p.y])); PL[k] = { P, G }; }
+const O = D.owney(), HP = D.tagHeap(); O.collar.add(HP); const  poses = { stand: t => D.standD(O, t), sit: t => D.sitD(O, t), lie: t => D.lieD(O, t), walk: t => D.walkD(O, t) };
+window.test = (pose, opt, t0, t1, dt) => { const R = {}; let worst = 0, sum = 0, m = 0; const v = new THREE.Vector3();
+  for (let t = t0; t < t1; t += dt) { D.putDog(O, 0, 0, 0, 0, 1); poses[pose](t); D.tagsD(O, t, opt); HP.visible = !!opt.heap; HP.position.set(0, -0.02, 0); HP.rotation.set(-(O.body.rotation.x + O.neck.rotation.x + O.collar.rotation.x), 0, 0); D.heapD(HP, t, opt.heap || 0, opt.e); O.root.updateMatrixWorld(true);
+    const A = [...O.ctag.filter(c => c.h.visible).map((c, i) => ({ n: 'c' + i, T: c.T })), ...(opt.h ? O.htag.filter(c => c.h.visible).map((c, i) => ({ n: 'h' + i, T: c.T })) : []), ...(opt.heap ? HP.userData.T.map((c, i) => ({ n: 'p' + i, T: c.children[0] })) : [])].filter(a => a.T.userData.tag).map(a => ({ ...a, u: a.T.userData.tag, M: a.T.matrixWorld, I: a.T.matrixWorld.clone().invert(), p: new THREE.Vector3(0, -0.05, 0).applyMatrix4(a.T.matrixWorld) }));
+    let tot = 0; for (const a of A) for (const b of A) { if (a === b || a.p.distanceTo(b.p) > 0.17) continue; let k = 0; for (const [x, y] of PL[a.u.k].G) { v.set(x * a.u.sc, (y - 0.012) * a.u.sc, 0).applyMatrix4(a.M).applyMatrix4(b.I); if (Math.abs(v.z) < 0.006 * b.u.sc && inP(PL[b.u.k].P, v.x / b.u.sc, v.y / b.u.sc + 0.012)) k++; } if (k) { tot += k; const q = [a.n, b.n].sort().join('-'); R[q] = Math.max(R[q] || 0, k); } }
+    worst = Math.max(worst, tot); sum += tot; m++; }
+  return `${pose} ${JSON.stringify(opt)}: worst ${worst}, mean ${(sum / m).toFixed(1)}; ` + Object.entries(R).sort((a, b) => b[1] - a[1]).slice(0, 9).map(e => e.join(':')).join(' '); };
+window.ready = true;
+</script></body></html>
