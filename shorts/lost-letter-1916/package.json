@@ -1,0 +1,22 @@
+{
+  "name": "lost-letter-1916",
+  "private": true,
+  "description": "Low-poly 3D documentary Short: the letter posted in Bath in 1916 that arrived in London in 2021",
+  "scripts": {
+    "stills": "node render.js stills 0.5 2.4 3.6 5.5 7.6 9.6 10.9 11.9 13.6 14.5 16 18 18.8 20.8 22.6 26.5 29.5 32.5 35 36.8 38.5 41 44 46 48.5 50.5 53",
+    "frames": "node render.js frames 3 1",
+    "events": "node ev.js",
+    "clipcheck": "bash clipall.sh 0.4 0.03",
+    "mix": "python3 nm/score.py && bash stems.sh && bash master.sh",
+    "video": "ffmpeg -y -framerate 30 -i frames/%05d.jpg -i mix.wav -filter_complex \"[1:a]apad[a]\" -map 0:v -map \"[a]\" -t 53.6 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart lost-letter-1916.mp4",
+    "zcheck": "node depthflick.js 0.5 2.4 3.6 5.5 7.6 9.6 10.9 11.9 13.6 14.5 16 18 18.8 20.8 22.6 26.5 29.5 32.5 35 36.8 38.5 41 44 46 48.5 50.5 53",
+    "popcheck": "node popck.js",
+    "planecheck": "node coplane.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/la-belle-aurore": "^6.0.0"
+  }
+}
