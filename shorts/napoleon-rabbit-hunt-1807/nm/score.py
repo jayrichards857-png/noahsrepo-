@@ -13,6 +13,13 @@ def yell(d=.9, f0=300, vow='a', rough=.3, shape=((0, .82), (.18, 1.12), (.6, 1.0
     fr = f0 * c * (1 + .025 * np.sin(2 * np.pi * 6.3 * t + seed) * np.clip(t / .2, 0, 1) + .035 * jit); ph = np.cumsum(fr) / SR; s = 2 * (ph % 1) - 1; s = s - .5 * np.sign(s) * (np.abs(s) > .6)
     s = s * (1 + rough * np.sin(np.pi * ph * 2 * .5) ) + (.12 + .25 * rough) * r.standard_normal(n); F, A = VOW[vow]; x = sum(a * filt(s, f * .84, f * 1.19, 2) / (np.sqrt((filt(s, f * .84, f * 1.19, 2) ** 2).mean()) + 1e-9) for f, a in zip(F, A)) + .10 * filt(s, 120, 420)
     e = np.clip(t / .035, 0, 1) * np.clip((d - t) / (.28 * d), 0, 1) ** .8; return vel * norm(x * e)
+# real people shouting: parts of public-domain and CC0 recordings (README says whose), cut, and re-pitched a little so that one voice can stand for several men
+REC = {k: load(f'voices/{k}.wav') for k in ('shout', 'grunts', 'hups')}
+def man(k, a, b, rate=1.0, far=.3, rel=.14):   # recording, from, to, pitch (or from-pitch and to-pitch), distance
+    x = REC[k][int(a * SR):int(b * SR)]; r0, r1 = rate if isinstance(rate, tuple) else (rate, rate); n = int(len(x) / ((r0 + r1) / 2)); p = np.cumsum(np.linspace(r0, r1, n)); x = np.interp(p[p < len(x) - 1], np.arange(len(x)), x)
+    x = filt(x, 130, 7600 - 4600 * far); w = int(.05 * SR); x = x / (np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same').max()) + 1e-9); x = np.clip(x, -3.2, 3.2); y = np.zeros(len(x) + int(.2 * SR)); y[:len(x)] += x * seg(len(x), .012, min(rel, len(x) / SR * .5))
+    for d, g in ((.047, .20), (.089, .13), (.151, .08)): i = int(d * SR); y[i:i + len(x)] += g * far * filt(x * seg(len(x), .012, rel), 130, 2400)   # off the trees and the wall
+    return y
 def whipcrack(vel=1.0, seed=2):   # the lash coming round, then the crack
     r = np.random.default_rng(seed); n = int(.55 * SR); t = tt(n); a = .17; x = .16 * filt(r.standard_normal(n), 900, 4200) * np.exp(-((t - .10) / .05) ** 2) + np.where(t >= a, np.exp(-np.maximum(0, t - a) * 130), 0) * filt(r.standard_normal(n), 1100, 11000) * 1.6 + np.where(t >= a + .055, .22 * np.exp(-np.maximum(0, t - a - .055) * 24), 0) * filt(r.standard_normal(n), 500, 3200); return vel * norm(x)
 def hop(vel=1.0, seed=1):   # soft feet on turf, and the grass brushed by them
@@ -46,11 +53,28 @@ def munch(t0, t1, rate, vol, seed=1, pan=0.0):   # small teeth on a carrot
     for j in range(int((t1 - t0) * rate)): n = int(.05 * SR); t = tt(n); fx.add(norm(filt(r.standard_normal(n), 1400, 5200)) * np.exp(-t * 90), t0 + j / rate + .02 * r.random(), vol * r.uniform(.5, 1), pan)
 def squeak(vel=1.0, seed=1, f=2100): n = int(.09 * SR); t = tt(n); return vel * norm(np.sin(2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(np.pi * t / .09))) / SR)) * np.sin(np.pi * t / .09)
 def cannon(vel=1.0, seed=5): r = np.random.default_rng(seed); n = int(1.5 * SR); t = tt(n); return vel * norm(np.sin(2 * np.pi * np.cumsum(38 * (1 + 1.6 * np.exp(-t * 16))) / SR) * np.exp(-t * 3.4) + .5 * filt(r.standard_normal(n), 40, 420) * np.exp(-t * 4.2))
-Y = lambda a, d, f, v, pan=0.0, vow='a', rough=.3, seed=1, shape=((0, .82), (.18, 1.12), (.6, 1.06), (1, .72)): fx.add(low(yell(d, f, vow, rough, shape, seed), 4200), a, 1.12 * v, pan)
+BUNNY = .85   # the first version's voices, kept under the real shouts: they stand for the rabbits
+Y = lambda a, d, f, v, pan=0.0, vow='a', rough=.3, seed=1, shape=((0, .82), (.18, 1.12), (.6, 1.06), (1, .72)): fx.add(low(yell(d, f, vow, rough, shape, seed), 4200), a, BUNNY * 1.12 * v, pan)
 HEY = ((0, .9), (.3, 1.15), (1, .62)); UPS = ((0, .7), (.5, 1.25), (1, 1.05)); DN = ((0, 1.25), (.25, 1.2), (1, .55))
 tw = lambda t0, t1, vol, seed, pan: [fx.add(lark(1.0, .5 + .5 * hsh(j, seed), seed + j), t0 + (t1 - t0) * (j + .6 * hsh(j, seed + 1)) / 3, vol * (.7 + .5 * hsh(j, seed + 2)), pan * (-1) ** j) for j in range(3)]
 wsh = lambda t, d, v, pan=0.0, pk=.5: fx.add(shaped(whoosh(d, 1.0), [(0, .08), (d * pk, 1), (d, 0)]), t, v, pan)
 cloth = lambda ts, v, seed=60: [fx.add(silk(.2, 1.0, seed + j), a, v, .2 * (-1) ** j) for j, a in enumerate(ts)]
+# every shout: when, recording, from, to, pitch, distance, loudness, side. The clearest ones sit in the gaps between the narrator's words
+SHOUT = [
+  # the opening: Napoleon, the man at his side, Roustam, one behind
+  (-.06, 'shout', .17, 1.42, (.90, .84), .10, .046, .0), (.34, 'grunts', 24.72, 25.50, (.96, .92), .35, .026, -.55), (.74, 'grunts', 25.90, 26.40, (.88, .84), .40, .026, .55), (1.06, 'shout', 1.20, 2.20, (.74, .70), .55, .018, .3),
+  # the chase
+  (5.12, 'shout', .17, 1.15, (.90, .86), .10, .036, .0), (5.62, 'grunts', 21.34, 21.90, .92, .35, .026, .5), (6.14, 'shout', .30, 1.30, (.76, .72), .45, .018, -.5), (6.94, 'grunts', 25.90, 26.40, (.94, .88), .2, .036, .25), (7.34, 'grunts', 3.98, 4.36, .94, .35, .024, -.4),
+  # rabbits at their legs, then shooing them off
+  (37.20, 'grunts', 17.74, 18.18, .86, .35, .022, -.35), (37.92, 'grunts', 21.34, 21.90, .84, .4, .022, .4),
+  (40.40, 'hups', 2.14, 2.56, 1.06, .2, .032, .35), (40.92, 'hups', 1.20, 1.54, .92, .3, .026, -.15), (41.26, 'hups', 6.92, 7.36, 1.08, .3, .028, .4), (41.74, 'hups', 8.06, 8.42, .96, .3, .026, -.3), (42.06, 'hups', .30, .52, 1.04, .2, .030, .35),
+  # they turn and run
+  (44.56, 'grunts', 24.72, 25.50, (.90, .86), .3, .032, -.5), (44.94, 'shout', .17, 1.60, (.92, .84), .05, .046, .0), (45.56, 'shout', .25, 1.30, (.72, .69), .45, .018, .5), (46.06, 'grunts', 25.90, 26.40, (.86, .82), .3, .028, -.3),
+  # into the carriages
+  (46.80, 'grunts', 15.90, 16.92, (1.02, .96), .35, .024, .45), (47.50, 'grunts', 21.34, 21.90, .88, .3, .022, -.4), (48.00, 'shout', .17, 1.05, (.80, .74), .25, .038, .25),
+  # the last dash
+  (60.28, 'grunts', 24.72, 25.50, (.88, .84), .4, .026, .3), (61.00, 'shout', .25, 1.30, (.74, .70), .5, .016, -.25), (61.62, 'shout', .17, 1.10, (.86, .80), .30, .032, .2), (62.46, 'grunts', 25.90, 26.40, (.84, .80), .45, .024, .4)]
+for a, k, p, q, rt, far, v, pan in SHOUT: fx.add(man(k, p, q, rt, far), a, .6 * v, pan)
 # 1. hook: already running, already yelling
 herd(0.0, 1.0, 62, 70, .060, 1); run(0.0, .95, 4, .050, 3, 4.5)
 Y(-.05, .78, 330, .060, .0, 'a', .35, 11); Y(.10, .62, 420, .034, -.5, 'a', .2, 12, UPS); Y(.30, .66, 250, .030, .5, 'o', .5, 13); Y(.68, .62, 370, .046, .05, 'a', .3, 14, UPS)
@@ -113,7 +137,7 @@ tw(58.4, 59.9, .008, 61, .5); munch(58.5, 60.0, 4.4, .030, 13, 0); herd(58.5, 60
 team4(60.02, 63.66, .034, 3, 0, 2.5); fx.add(fade(wheels(3.7, 1.0, 21), .05, .1), 59.98, .050, .1); [fx.add(low(rattle(.3, 1.0, 40 + j), 3000), 60.1 + .36 * j, .016, .3 * (-1) ** j) for j in range(10)]; [fx.add(jingle(1.0, 50 + j), 60.05 + .4 * j, .012, .3 * (-1) ** j) for j in range(9)]; herd(60.02, 63.62, 64, 104, .060, 61, 1.0)
 [fx.add(whipcrack(1.0, 9 + j), a, .050, .2) for j, a in enumerate((60.5, 62.1))]; Y(60.28, .8, 300, .034, .3, 'a', .4, 71); Y(61.18, .7, 250, .030, -.1, 'e', .5, 72, HEY); Y(61.56, .8, 390, .028, .4, 'a', .2, 73, UPS); Y(62.24, .76, 330, .030, .2, 'a', .4, 74); Y(62.98, .7, 280, .034, -.1, 'a', .5, 75, DN); cloth((60.3, 61.1, 61.9, 62.7), .014, 190)
 # 31. the hat
-fx.add(fade(wind(1.6, 1.0, 14, 380), .1, .4), 63.66, .010, 0); tw(63.7, 64.9, .007, 71, .5); fx.add(silk(.24, 1.0, 199), 63.94, .040, 0); fx.add(popx(1.0, 620), 64.0, .030, 0); fx.add(squeak(1.0, 5, 2200), 64.18, .016, 0); herd(63.62, 64.6, 8, 3, .018, 63, .8, .4); munch(64.5, 65.2, 5, .016, 15, 0)
+fx.add(fade(wind(1.6, 1.0, 14, 380), .1, .4), 63.66, .010, 0); tw(63.7, 64.9, .007, 71, .5); fx.add(squeak(1.0, 5, 2200), 64.18, .016, 0); herd(63.62, 64.6, 8, 3, .018, 63, .8, .4); munch(64.5, 65.2, 5, .016, 15, 0)
 '''
 LIB = open('muslib.txt').read()
 MUS = LIB + open('nm/muslib2.txt').read() + open('nm/ins2.txt').read() + r'''

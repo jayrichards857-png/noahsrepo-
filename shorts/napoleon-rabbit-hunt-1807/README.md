@@ -17,7 +17,7 @@ Video: `napoleon-rabbit-hunt-1807.mp4` (1080×1920, 30 fps, 65.4 s).
 | 44.4–48.8 | The party turns and runs for the carriages, shouting. |
 | 48.8–56.5 | The conqueror with his map of Europe, and the same man backing away from rabbits. |
 | 56.5–60.0 | No enemy army, no battlefield: a quiet lawn full of rabbits. |
-| 60.0–65.4 | The coach gallops off with the rabbits behind it. A rabbit comes up under the hat that was left behind. End card. |
+| 60.0–65.4 | The coach gallops off with the rabbits behind it. A rabbit sits behind the hat that was left in the grass. End card. |
 
 The narrator wears the same outfit all the way through: a russet tailcoat with a green collar, a striped yellow waistcoat, white cravat, buff breeches, riding boots and a leather game bag.
 
@@ -32,6 +32,7 @@ What is uncertain, staged or simplified:
 - **The story rests mainly on one book**, the memoirs of General Paul Thiébault, printed in the 1890s, decades after the event. He disliked Berthier, and some historians doubt the story or think he made it funnier than it was. The video says "As told in one general's memoirs".
 - **The number of rabbits differs** from account to account, from hundreds to 3,000. The narration says hundreds.
 - **The exact park is not certain.** The château and gardens are invented in the style of the time and are not a model of Berthier's house.
+- The trees, flower beds, fountains, flag, birds, butterflies and hens are set dressing, added to make the scenes feel alive. No source describes them.
 - The park plan, the other guests, the servants and the farmers are invented. The bodyguard in the turban stands for Roustam Raza, who attended Napoleon in those years; I found no source that puts him at this hunt.
 - The map shows the French Empire and its client states in simplified outline. The coastline comes from Natural Earth (public domain).
 
@@ -43,7 +44,15 @@ Used only as excerpts in search results: [Mental Floss](https://www.mentalfloss.
 
 ## Sound
 
-Everything except the voice is synthesized in `body_main.py`: no samples and no existing music. The shouts are made from a buzzing tone shaped like an open mouth, one pitch and character per man. The score is original, in D. Napoleon has a hunting call built only from notes a valveless horn can play; the rabbits have a hopping figure on plucked strings. The call keeps being interrupted, and in the last chase the orchestra plays the rabbits' tune. Mastered to −14 LUFS.
+The music and all the other sounds are synthesized in `body_main.py`; no existing music. The shouts are real people, cut from three recordings on Wikimedia Commons (kept in `voices/`), re-pitched a little so they don't sound like one man, and mixed under the narrator:
+
+- `shout.wav`: [UncleSigmund, "ahhh"](https://commons.wikimedia.org/wiki/File:UncleSigmund_-_ahhh_(cc0)_(freesound).mp3), from Freesound, CC0
+- `grunts.wav`: [Male pain grunts](https://commons.wikimedia.org/wiki/File:Male_pain_grunts.ogg), by stilgar, public domain
+- `hups.wav`: [Male grunts jumps](https://commons.wikimedia.org/wiki/File:Male_grunts_jumps.ogg), by stilgar, public domain
+
+Under them run the synthetic cries of the first version, which stand for the rabbits.
+
+The score is original, in D. Napoleon has a hunting call built only from notes a valveless horn can play; the rabbits have a hopping figure on plucked strings. The call keeps being interrupted, and in the last chase the orchestra plays the rabbits' tune. Mastered to −14 LUFS.
 
 ## Rebuild
 
@@ -55,4 +64,4 @@ npm run events && npm run mix
 npm run video
 ```
 
-Checks: `npm run clipcheck`, `npm run zcheck`, `npm run popcheck`, `npm run planecheck`, `node rabchk.js 0 65 0.3` (rabbits overlapping each other or a leg), and after rendering `python3 flick.py`, `python3 flick2.py`, `python3 jump.py`, `python3 qa.py`.
+Checks: `npm run clipcheck`, `npm run zcheck`, `npm run popcheck`, `npm run planecheck`, `node rabchk.js 0 65 0.3` (rabbits overlapping each other or a leg), `node rabpop.js 0 65` (rabbits that appear, vanish or jump while they can be seen), and after rendering `python3 flick.py`, `python3 flick2.py`, `python3 jump.py`, `python3 qa.py`.

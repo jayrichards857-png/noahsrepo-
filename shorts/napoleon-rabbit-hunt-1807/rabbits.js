@@ -46,7 +46,7 @@ export function rabbitPool(scene, N = 420) {
     begin() { pool.n = 0; pool.list.length = 0; },
     // f: place in the hop (0 to 1), k: 0 sitting, 1 running; rear: 0 to 1 up on the hind legs; fly: extra height; look: head turn; wild: a brown wild rabbit
     add(x, y, z, yaw, { f = 0, k = 0, rear = 0, fly = 0, sc = 1, id = 0, t = 0, look = 0, nod = 0, tilt = 0, wild = false, coat = null, big = 1, alert = 0 } = {}) {
-      const i = pool.n; if (i >= N) return; pool.n++; pool.list.push([x, y + fly, z, yaw, sc, rear]);
+      const i = pool.n; if (i >= N) return; pool.n++; pool.list.push([x, y + fly, z, yaw, sc, rear, id]);
       f = ((f % 1) + 1) % 1; const C = wild ? WILD : COATS[coat === null ? Math.floor(hsh(id, 31) * COATS.length) % COATS.length : coat], fl = f > 0.3, u = fl ? (f - 0.3) / 0.7 : f / 0.3;
       const lift = k * (fl ? (0.1 + 0.05 * big) * Math.sin(Math.PI * u) : -0.012 * Math.sin(Math.PI * u)), pit = k * (fl ? -0.34 : 0.34) * Math.cos(Math.PI * u);
       const br = 0.5 + 0.5 * Math.sin(t * 3.1 + id * 1.7), tw = Math.max(0, Math.sin(t * 1.7 + id * 2.3) - 0.75) * 4, sit0 = (1 - k) * (1 - rear);

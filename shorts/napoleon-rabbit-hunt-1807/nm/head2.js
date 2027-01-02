@@ -18,6 +18,7 @@ import { rabbitPool, flock } from './rabbits.js';
 import { CAGES, DRV, parkH, EMP, MW, MHh, lonlat, planT } from './sets.js';
 import { makeHorse } from './horse.js';
 import * as E from './era.js';
+import { makeLife } from './life.js';
 import { initOverlay, updateOverlay, setCaptions, overlayEvents } from './overlay.js';
 
 const FPS = 30, DURATION = 65.4, DISSOLVE = 0.35;

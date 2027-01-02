@@ -1,5 +1,5 @@
     const SM0 = CAST.map(P => [P.smile.position.y, P.smile.rotation.z]);
-  const NSAD = [];
+  const NSAD = [], LIFE = makeLife(scene, S);
 
   const applyShot = (sh, t) => {
     CAST.forEach((P, i) => { P.root.visible = false; P.root.scale.setScalar(1); P.root.rotation.order = 'XYZ'; P.eyes.forEach(e => e.scale.y = 1); if (P.neck) P.neck.rotation.set(0, 0, 0); if (P !== C.nar) { P.smile.position.y = SM0[i][0]; P.smile.rotation.z = SM0[i][1]; } });
@@ -10,7 +10,7 @@
     if (C.nar.root.visible && C.nar.smile.visible) { const g = NSAD.includes(sh[0]); C.nar.smile.rotation.z = g ? 0 : Math.PI; C.nar.smile.position.y = g ? 0.118 : SM0[CAST.indexOf(C.nar)][0]; C.nar.smile.scale.set(0.7, g ? 0.34 : 0.4, 0.6); }   
     if (window.CAM) cam(V(...window.CAM[0]), V(...window.CAM[1]), window.CAM[2] || 40);
     { const fw = V(0, 0, 0), d = V(0, 0, 0); camera.getWorldDirection(fw); for (const s of [...NRM, ...GLOW]) if (s.visible && s.scale.x > 0.4) { const z = d.copy(s.position).sub(camera.position).dot(fw), k = clamp((z - 0.6) / 1.6); s.material.opacity *= k * k * (3 - 2 * k); if (k <= 0) s.visible = false; } }   // mist thins out near the lens, so nothing pops
-    sky.position.copy(camera.position); skyMat.uniforms.ctime.value = t;
+    sky.position.copy(camera.position); skyMat.uniforms.ctime.value = t; LIFE.update(t, camera, parkH);
   };
   // dissolves (seconds) into each shot; the rest are straight cuts on the action
   const DISS = { guns: 0.3, lawn: 0.42, end: 0.4 };

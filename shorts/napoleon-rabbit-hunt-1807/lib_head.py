@@ -1,5 +1,5 @@
 # The letter from Bath: original score + sound design + ambience, mixed under the narration.
-# Everything is synthesized from scratch with numpy (no samples, no third-party music). Output: mix_raw.wav
+# Music and effects are synthesized with numpy (no third-party music); the shouts are cut from free recordings in voices/ Output: mix_raw.wav
 import numpy as np, json, subprocess
 
 SR = 44100
