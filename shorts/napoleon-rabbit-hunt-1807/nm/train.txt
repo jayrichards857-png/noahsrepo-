@@ -1,0 +1,12 @@
+def whistle(d, vel=1.0, fs=(440, 554, 659, 830), seed=4): r = np.random.default_rng(seed); n = int(d * SR); t = tt(n); b = 1 - 0.05 * np.exp(-t * 16) - 0.05 * np.clip((t - d + 0.2) / 0.2, 0, 1); ph = 2 * np.pi * np.cumsum(b) / SR; return vel * norm(sum(np.sin(f * ph) + 0.3 * np.sin(2 * f * ph) for f in fs) + 0.8 * filt(r.standard_normal(n), 800, 6000)) * np.minimum(1, t / 0.05) * np.clip((d - t) / 0.12, 0, 1)
+def hoof(vel=1.0, seed=1, f=210): r = np.random.default_rng(seed); n = int(0.13 * SR); t = tt(n); return vel * norm(np.sin(2 * np.pi * f * r.uniform(.9, 1.1) * t) * np.exp(-t * 55) + 0.5 * filt(r.standard_normal(n), 200, 1700) * np.exp(-t * 60)) * np.minimum(1, t / 0.0015)
+def chuff(vel=1.0, seed=1, d=0.24): r = np.random.default_rng(seed); n = int(d * SR); t = tt(n); return vel * norm(filt(r.standard_normal(n), 90, 1700) + 0.35 * filt(r.standard_normal(n), 1700, 6000)) * np.minimum(1, t / 0.012) * np.exp(-t * 13)
+def rails(d, vel=1.0, seed=6, gap=.60):   # a carriage over jointed track: the rolling, and two pairs of wheels at every joint
+    r = np.random.default_rng(seed); n = int(d * SR); x = .55 * low(wheels(d, 1.0, seed), 520)[:n]; a = .08
+    while a < d - .3:
+        for o, g in ((0, 1.0), (.105, .8), (.30, .55), (.405, .45)):
+            q = low(thud(1.0, seed + int(a * 9), 150), 1300) * g * r.uniform(.8, 1.1); i = int((a + o) * SR); m = min(len(q), n - i); (m > 0) and x.__setitem__(slice(i, i + m), x[i:i + m] + .55 * q[:m])
+        a += gap * 1.32
+    return vel * norm(x)
+chuffs = lambda t0, t1, dt, vol, pan=0.0, seed=1: [fx.add(chuff(1.0, seed + j, .20), t0 + j * dt, vol * (1.0 if j % 4 == 0 else .68), pan) for j in range(int((t1 - t0) / dt))]
+clop = lambda t0, t1, rate, vol, seed=1, pan=0.0: [fx.add(hoof(1.0, seed + j, 190 + 60 * (j % 2)), t0 + j / rate + .02 * hsh(j, seed), vol * (.7 + .5 * hsh(j, seed + 1)), pan) for j in range(int((t1 - t0) * rate))]
